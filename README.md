@@ -187,11 +187,9 @@ About 19,500 lines of Java and a framework-free front end, with no library shade
 
 ```mermaid
 flowchart LR
-    B["Browser<br>HTML, CSS, JS, three.js"] -- "JSON over HTTP" --> W["web<br>JDK HttpServer<br>virtual threads"]
-    W --> A["Auth and Access<br>links, sessions, rights"]
-    A --> P["Api and integration pages"]
-    P -- "sync()" --> M["Main server thread<br>Paper API"]
-    M --> S["data<br>sampler, console, audit log"]
+    B["Browser"] -- "JSON" --> W["Web server<br>virtual threads"]
+    W --> A["Rights check<br>API and pages"]
+    A -- "sync()" --> M["Main thread<br>Paper API"]
 ```
 
 | Choice | Why |
