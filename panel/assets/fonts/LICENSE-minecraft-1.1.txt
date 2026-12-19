@@ -1,0 +1,12 @@
+hud.ttf
+
+Police « Minecraft 1.1 », Copyright Pwnage_Block 2011.
+Font "Minecraft 1.1", Copyright Pwnage_Block 2011.
+
+Distribuée sous la licence Creative Commons Attribution - Partage dans les mêmes conditions 3.0 (CC BY-SA 3.0).
+Distributed under the Creative Commons Attribution-ShareAlike 3.0 Unported license (CC BY-SA 3.0).
+
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Ce fichier de police reste sous cette licence, y compris dans Aetherfall ; la licence ne s'étend pas au reste du mod.
+This font file remains under this license, including within Aetherfall; the license does not extend to the rest of the mod.

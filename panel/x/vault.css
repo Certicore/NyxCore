@@ -1,0 +1,79 @@
+/* NyxCore — page Vault (x/vault.js) : banque (fournisseur et monnaie), podium des plus riches, classement, fiche d'un
+   solde, mouvements, fournisseurs. Une seule couleur par jauge (or), aucun italique. */
+
+.va-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* bandeau du fournisseur : pièce d'or dans un hexagone, nom, monnaie */
+.va-bank { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 18px 22px !important;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 16%, #15111a), #110d14 60%) !important; }
+.va-coin { width: 64px; height: 72px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 55%, #2a2010), #120e16 75%); }
+.va-coin .mci { width: 40px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 10px rgba(245, 199, 75, .6)); animation: x-bob 3.2s ease-in-out infinite; }
+.va-bank-txt small { font: 800 10px var(--f-body); letter-spacing: 1.2px; text-transform: uppercase; color: var(--dim); }
+html[data-skin][data-theme] .va-bank-txt h3 { font: 400 20px/1.15 var(--f-pixel); letter-spacing: .6px; color: #fff; text-shadow: 0 2px 0 #000; margin: 3px 0; }
+.va-bank-txt p { color: var(--muted); font-size: 12.5px; }
+.va-curs { display: grid; grid-template-columns: repeat(4, minmax(110px, auto)); gap: 8px; }
+.va-cur { display: grid; grid-template-columns: 20px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 8px 10px; background: rgba(0, 0, 0, .3); border: 2px solid #2b2730; }
+.va-cur .mci { grid-row: span 2; width: 20px; }
+.va-cur span { font: 800 9.5px var(--f-body); letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+.va-cur b { font: 400 12px/1.2 var(--f-pixel); color: #fff; white-space: nowrap; }
+
+/* podium : le premier au centre, plus haut, sur son bloc d'or */
+.va-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px; margin-bottom: 16px; }
+.va-step { --p: #f5c74b; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px 0; cursor: pointer; color: inherit; overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p) 16%, #18141c), #0f0c12); border: 2px solid color-mix(in srgb, var(--p) 50%, #2b2730);
+  box-shadow: 0 0 0 2px #0a080c, inset 0 3px 0 rgba(255, 255, 255, .05); transition: transform .35s var(--dg-spring), box-shadow .25s, border-color .2s; }
+.va-step.s1 { padding-top: 30px; box-shadow: 0 0 0 2px #0a080c, 0 0 30px -10px var(--p), inset 0 3px 0 rgba(255, 255, 255, .06); }
+.va-step:hover { transform: translateY(-4px); border-color: var(--p); }
+.va-step.on { border-color: #fff; box-shadow: 0 0 0 2px #0a080c, 0 0 0 5px color-mix(in srgb, var(--p) 60%, transparent), 0 0 26px -4px var(--p); }
+.va-step .head { width: 48px; height: 48px; box-shadow: 0 0 0 3px #e9e4ee, 0 0 0 5px #0d0a10, 0 0 22px -4px var(--p); }
+.va-step.s1 .head { width: 60px; height: 60px; }
+.va-step b { font-weight: 800; color: #fff; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.va-step em { font: 400 14px/1 var(--f-pixel); font-style: normal; color: var(--p); text-shadow: 0 2px 0 #000; }
+.va-step.s1 em { font-size: 17px; }
+.va-crown { position: absolute; top: 6px; left: 8px; min-width: 22px; padding: 4px 5px 3px; font: 400 11px/1 var(--f-pixel); color: #1a1205; background: var(--p); box-shadow: 0 0 0 2px #0a080c; }
+.va-block { width: 100%; height: 34px; margin-top: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--p) 14%, #0d0a10); border-top: 2px solid color-mix(in srgb, var(--p) 45%, #2b2730); }
+.va-step.s1 .va-block { height: 52px; }
+.va-block .mci { width: 26px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); }
+
+/* classement */
+.va-rank { font: 400 11px/1 var(--f-pixel); color: var(--dg-gold); margin-right: 4px; }
+.va-dot { display: inline-block; width: 7px; height: 7px; margin-left: 4px; transform: rotate(45deg); background: var(--dg-green); box-shadow: 0 0 6px var(--dg-green); vertical-align: middle; }
+.va-barw { display: block; width: min(320px, 100%); padding-top: 3px; }
+.va-amt { font: 400 13px/1 var(--f-pixel); color: #ffe69a; text-shadow: 0 2px 0 #000; white-space: nowrap; }
+.va-foot { margin-top: 12px; font-size: 12px; }
+.va-mv { font: 400 13px/1 var(--f-pixel); margin-right: 4px; }
+.va-mv.give { color: #7ef08a; } .va-mv.take { color: #ff9b8f; } .va-mv.set { color: #ffe69a; }
+.va-mvi { width: 18px; }
+
+/* fiche d'un solde */
+.va-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.va-big { font-size: 16px; color: #ffe69a; }
+.va-on { color: #7ef08a; font-weight: 800; }
+.va-share { margin-top: -2px; }
+.va-sec { text-align: left; padding-top: 12px; border-top: 2px solid rgba(255, 255, 255, .05); }
+.va-sec h4 { margin: 4px 0 10px; font: 400 12px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 #000; }
+.va-op { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; align-items: center; }
+.va-op .input { width: 100%; font: 400 15px var(--f-pixel); }
+.va-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.va-chips button { padding: 7px 8px 6px; cursor: pointer; font: 400 10px/1 var(--f-pixel); color: var(--muted); background: #17131b; border: 2px solid #302b36; transition: border-color .2s, color .2s; }
+.va-chips button:hover { color: #fff; border-color: var(--c); }
+.va-ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.va-ops .btn { padding-inline: 8px; white-space: nowrap; }
+.va-hint { margin-top: 8px; font-size: 12px; }
+
+/* fournisseurs */
+.va-provs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.va-prov { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 16px 18px !important; }
+.va-prov.off { opacity: .7; }
+.va-prov-ic { width: 46px; height: 52px; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 40%, #241d2a), #120e16 75%); }
+.va-prov-ic .mci { width: 28px; }
+.va-prov small { font: 800 10px var(--f-body); letter-spacing: 1.2px; text-transform: uppercase; color: var(--dim); }
+html[data-skin][data-theme] .va-prov h3 { font: 400 15px/1.2 var(--f-pixel); color: #fff; text-shadow: 0 2px 0 #000; margin: 3px 0; overflow-wrap: anywhere; }
+.va-prov p { font-size: 12px; color: var(--muted); }
+.va-prefix { font-weight: 700; }
+.va-prefix .dim { margin: 0 2px; }
+
+@media (max-width: 1180px) { .va-bank { grid-template-columns: auto 1fr; } .va-curs { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); } .va-provs { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .va-podium { gap: 6px; } .va-op { grid-template-columns: 1fr; } }

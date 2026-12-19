@@ -1,0 +1,19 @@
+/* Nouveau design : l'écran de connexion (v2/pages/connexion.js) : le lieu « Accès » à gauche, le cadre à droite. */
+html.n2-full .n2-connexion { inset: 0; }
+.n2-connexion .cx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, 460px) minmax(0, .35fr); align-items: center; min-height: 100%; }
+.n2-connexion .cx-slot { height: 76vh; min-height: 320px; }
+.n2-connexion .login { min-height: 0; display: block; padding: 24px 0; }
+.n2-connexion .login .card { width: 100%; padding: 34px 34px 30px; gap: 16px; border: 2px solid var(--edge); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .045), transparent 110px), rgba(16, 14, 20, .88);
+  box-shadow: 0 0 0 2px #060508, inset 0 0 0 2px rgba(0, 0, 0, .45), 0 26px 50px -18px rgba(0, 0, 0, .75); animation: n2-rise .75s var(--spring) both .15s; }
+.n2-connexion .login img.logo { width: 92px; margin-bottom: -4px; }
+.n2-connexion #acc-signin { margin-top: 8px; }
+.n2-connexion .login h1 { font: 400 40px/1 var(--f-px); letter-spacing: 2px; text-transform: uppercase; color: #fff; text-shadow: var(--ink); }
+.n2-connexion .login p { color: var(--muted); font: 600 14px/1.5 var(--f); }
+.n2-connexion .login small { font: 600 12px/1.4 var(--f); color: var(--dim); }
+.n2-connexion #acc-signin .input { padding: 0 12px; background: rgba(0, 0, 0, .5); border: 2px solid #3a3740; border-radius: 0; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35); color: #fff; font: 700 15px/1 var(--f); outline: 0; user-select: text; }
+.n2-connexion #acc-signin .input:focus { border-color: var(--ether); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 3px rgba(228, 142, 240, .18); }
+.n2-connexion #acc-signin label > span { color: var(--gold); }
+.n2-connexion #acc-signin button { border-radius: 0; font: 800 13px/1 var(--f); letter-spacing: 1.2px; text-transform: uppercase; }
+@media (max-width: 1000px) { .n2-connexion .cx { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0 18px; } .n2-connexion .cx-slot { display: none; } .n2-connexion .login { width: min(460px, 100%); } }
+html.n2-flat .n2-connexion .cx { grid-template-columns: minmax(0, 460px); justify-content: center; }
+html.n2-flat .n2-connexion .cx-slot { display: none; }

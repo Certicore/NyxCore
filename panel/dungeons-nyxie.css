@@ -1,0 +1,141 @@
+/* NyxCore — Nyxie (assistant/) dans le thème « Donjons ».
+   Ne touche que html[data-skin="dungeons"] ; les autres thèmes gardent la Nyxie d'origine.
+   - Icône : la fiole d'éther ronde du pack PixelMine Potions (assets/dungeons/nyxie-fiole.png), dans un hexagone comme
+     les flèches du Camp d'Aetherfall ; elle remplace la mascotte du bouton flottant, le logo de l'en-tête et Nyxie
+     dans la conversation. Là, le canevas d'origine reste par-dessus, invisible, pour le
+     survol et le clic, et la fiole suit son état (.na-nyx[data-state] : idle, happy, surprised, sleep, + talk).
+   - Tout est carré, en pixels : cadre de la DA (filet gris, équerres, lueur d'éther), titres en police du jeu,
+     boutons verts du jeu, barres en liquide d'éther, losanges à la place des points. */
+
+html[data-skin="dungeons"] .na-root {
+  --na-v: #c77dff; --na-p: #e48ef0; --na-m: #e48ef0;
+  --na-line: rgba(241, 228, 247, .1); --na-line2: #3a3540;
+  --na-fp: var(--f-pixel); --na-fl: var(--f-pixel);
+  --hx: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* ---------------------------------------------------------------- bouton flottant : fiole dans un hexagone */
+html[data-skin="dungeons"] .na-fab { width: 64px; height: 72px; }
+html[data-skin="dungeons"] .na-fab-core { background: #e9e4ee; clip-path: var(--hx); transition: background .25s; }
+html[data-skin="dungeons"] .na-fab-core::before { content: ""; position: absolute; inset: 4px; clip-path: var(--hx);
+  background: radial-gradient(circle at 50% 38%, #3b2148, #150f19 72%); }
+html[data-skin="dungeons"] .na-fab { filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .45)) drop-shadow(0 0 16px rgba(228, 142, 240, .45)); }
+html[data-skin="dungeons"] .na-fab:hover .na-fab-core { background: #f1e4f7; }
+html[data-skin="dungeons"] .na-fab:hover { filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .45)) drop-shadow(0 0 24px rgba(228, 142, 240, .8)); }
+html[data-skin="dungeons"] .na-fab-mascot { display: none; }
+html[data-skin="dungeons"] .na-fab-core .na-skin-icon { display: block; position: relative; width: 40px; height: 40px; image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); animation: dgn-bob 3s ease-in-out infinite; transition: opacity .2s, transform .35s var(--na-spring); }
+html[data-skin="dungeons"] .na-root.is-open .na-fab-core .na-skin-icon { opacity: 0; transform: scale(.4) rotate(-30deg); animation: none; }
+html[data-skin="dungeons"] .na-fab-x { z-index: 1; color: #fff; }
+@keyframes dgn-bob { 50% { transform: translateY(-4px) rotate(-6deg); } }
+/* étiquette « AIDE » : plaque carrée dorée, police du jeu */
+html[data-skin="dungeons"] .na-fab-badge { top: -8px; left: auto; right: -14px; border-radius: 0; padding: 4px 6px 3px; font: 400 9px/1 var(--f-pixel); letter-spacing: .5px;
+  color: #2a1a05; background: var(--dg-gold); box-shadow: 0 0 0 2px #0d0a10, 0 3px 0 2px rgba(0, 0, 0, .4); text-shadow: none; }
+
+/* bulle d'appel à côté du bouton */
+html[data-skin="dungeons"] .na-hint { right: 92px; bottom: 30px; border-radius: 0; padding: 10px 14px; background: #120e16; border: 2px solid #4a4750;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), inset 3px 0 0 var(--dg-ether), 0 16px 30px -12px rgba(0, 0, 0, .9); }
+html[data-skin="dungeons"] .na-hint::after { content: ""; position: absolute; right: -8px; bottom: 12px; width: 10px; height: 10px; background: #120e16;
+  border: solid #4a4750; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+/* ---------------------------------------------------------------- fenêtre */
+html[data-skin="dungeons"][data-theme] .na-panel { right: 24px; bottom: 98px; border-radius: 0; background: var(--dg-corners), linear-gradient(180deg, rgba(228, 142, 240, .06), transparent 140px), #100c13; }
+html[data-skin="dungeons"] .na-panel::before { display: none; }
+html[data-skin="dungeons"] .na-head { padding: 16px 16px 14px; border-bottom: 2px solid rgba(241, 228, 247, .08); }
+html[data-skin="dungeons"] .na-avatar { width: 46px; height: 52px; border: 0; border-radius: 0; background: #e9e4ee; clip-path: var(--hx); box-shadow: none; position: relative; }
+html[data-skin="dungeons"] .na-avatar::before { content: ""; position: absolute; inset: 3px; clip-path: var(--hx); background: radial-gradient(circle at 50% 38%, #3b2148, #150f19 72%); }
+html[data-skin="dungeons"] .na-avatar img:not(.na-skin-icon) { display: none; }
+html[data-skin="dungeons"] .na-avatar .na-skin-icon { display: block; position: relative; width: 28px; height: 28px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
+html[data-skin="dungeons"] .na-title strong { font: 400 17px/1 var(--f-pixel); letter-spacing: 1px; text-transform: uppercase; text-shadow: var(--dg-ink); }
+html[data-skin="dungeons"] .na-tag { border-radius: 0; font: 400 8px/1 var(--f-pixel); color: #2a1a05; background: var(--dg-gold); border: 0; box-shadow: 0 0 0 2px #0d0a10; }
+html[data-skin="dungeons"] .na-dot { border-radius: 0; transform: rotate(45deg); }
+html[data-skin="dungeons"] .na-close { border-radius: 0; border: 2px solid #37323d; background: rgba(0, 0, 0, .35); }
+html[data-skin="dungeons"] .na-close:hover { border-color: #f1e4f7; background: rgba(228, 142, 240, .12); }
+
+/* ---------------------------------------------------------------- conversation */
+html[data-skin="dungeons"] .na-thread::-webkit-scrollbar-thumb { border-radius: 0; background: #3a3540; }
+html[data-skin="dungeons"][data-theme] .na-bubble { border-radius: 0; background: rgba(255, 255, 255, .035); border: 2px solid #2f2a35; box-shadow: inset 3px 0 0 var(--dg-ether); }
+html[data-skin="dungeons"][data-theme] .na-me .na-bubble { background: linear-gradient(180deg, #4a2459, #34183f); border: 2px solid #efd6f4;
+  box-shadow: 0 0 0 2px #1d0c27, 0 0 18px -6px rgba(228, 142, 240, .7); }
+html[data-skin="dungeons"] .na-bubble code { border-radius: 0; }
+/* Nyxie dans la conversation : la fiole du pack, sur un socle d'éther */
+html[data-skin="dungeons"] .na-nyx canvas { opacity: 0; }
+html[data-skin="dungeons"] .na-nyx::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 46px; height: 10px; margin-left: -23px;
+  background: radial-gradient(closest-side, rgba(228, 142, 240, .55), transparent); }
+html[data-skin="dungeons"] .na-nyx .na-skin-icon { display: block; position: absolute; left: 50%; bottom: 6px; width: 48px; height: 48px; margin-left: -24px;
+  pointer-events: none; image-rendering: pixelated; transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 10px rgba(228, 142, 240, .45));
+  animation: dgn-bob 3s ease-in-out infinite; transition: filter .3s, opacity .4s; }
+html[data-skin="dungeons"] .na-nyx[data-state~="talk"] .na-skin-icon { animation: dgn-talk .5s ease-in-out infinite; }
+html[data-skin="dungeons"] .na-nyx[data-state^="happy"] .na-skin-icon { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)) drop-shadow(0 0 16px rgba(246, 203, 244, .95)) brightness(1.15); }
+html[data-skin="dungeons"] .na-nyx[data-state^="surprised"] .na-skin-icon { animation: dgn-jump .4s cubic-bezier(.2, 1.6, .4, 1); }
+html[data-skin="dungeons"] .na-nyx[data-state^="sleep"] .na-skin-icon { animation: dgn-doze 4s ease-in-out infinite; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)) saturate(.6) brightness(.8); }
+html[data-skin="dungeons"] .na-nyx[data-state^="sleep"]::after { content: "z"; position: absolute; left: 50%; bottom: 52px; margin-left: 14px;
+  font: 400 12px var(--f-pixel); color: #f1e4f7; text-shadow: var(--dg-ink); animation: dgn-z 2.4s ease-in-out infinite; }
+@keyframes dgn-talk { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.04, .96); } }
+@keyframes dgn-jump { 40% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes dgn-doze { 50% { transform: rotate(-12deg) translateY(1px); } }
+@keyframes dgn-z { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -14px); } }
+html[data-skin="dungeons"] .na-quip { border-radius: 0; box-shadow: 0 0 0 2px #1d0c27, 0 4px 0 2px rgba(0, 0, 0, .35); }
+html[data-skin="dungeons"] .na-caret { background: var(--dg-ether); }
+html[data-skin="dungeons"] .na-typing i { border-radius: 0; transform: rotate(45deg); }
+
+/* cartes (diagnostic, lecture des journaux, proposition d'action) */
+html[data-skin="dungeons"] .na-diag { border-radius: 0; background: rgba(0, 0, 0, .3); border: 2px solid #37323d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .03); }
+html[data-skin="dungeons"] .na-diag-head span { font: 400 12px var(--f-pixel); letter-spacing: .5px; text-transform: uppercase; text-shadow: var(--dg-ink); }
+html[data-skin="dungeons"] .na-prog { border-radius: 0; background: #1a1220; box-shadow: 0 0 0 2px #0d0a10; }
+html[data-skin="dungeons"] .na-prog i { border-radius: 0; background: linear-gradient(180deg, #f6cbf4, #e48ef0 45%, #a43fc4); box-shadow: 0 0 10px #e48ef0; }
+html[data-skin="dungeons"] .na-row { border-bottom: 2px solid rgba(241, 228, 247, .06); }
+html[data-skin="dungeons"] :is(.na-quote, .na-plan-rows > div, .na-diag-sum, .na-plan-state, .na-xrow, .na-ic) { border-radius: 0; }
+html[data-skin="dungeons"] .na-diag-sum { border: 2px solid #2f2a35; background: rgba(255, 255, 255, .03); }
+html[data-skin="dungeons"] .na-diag-sum strong { font-family: var(--f-pixel); }
+/* boutons d'action : les boutons verts du jeu ; « annuler » reste sombre */
+html[data-skin="dungeons"] .na-act { border-radius: 0; border: 2px solid #d6ffd8; background: linear-gradient(180deg, #5fd965, #3aa841); color: #0b2a0e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35); box-shadow: 0 0 0 2px #0d2410, 0 3px 0 2px rgba(0, 0, 0, .35); }
+html[data-skin="dungeons"] .na-act:hover { box-shadow: 0 0 0 2px #0d2410, 0 3px 0 2px rgba(0, 0, 0, .35), 0 0 16px rgba(84, 211, 92, .6); }
+html[data-skin="dungeons"] .na-act.na-ghost { border-color: #4a4750; background: rgba(0, 0, 0, .4); color: #ece6f0; text-shadow: none; box-shadow: 0 0 0 2px #0d0a10; }
+
+/* ---------------------------------------------------------------- raccourcis et saisie */
+html[data-skin="dungeons"] .na-chip { border-radius: 0; border: 2px solid #37323d; background: rgba(0, 0, 0, .35); }
+html[data-skin="dungeons"] .na-chip:hover { border-color: #f1e4f7; background: rgba(228, 142, 240, .1); box-shadow: 0 0 14px -4px rgba(228, 142, 240, .6); }
+html[data-skin="dungeons"] .na-chip i { border-radius: 0; background: #1a1520; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--k, #a855f7) 70%, transparent); }
+html[data-skin="dungeons"] .na-chip i img { width: 16px; height: 16px; image-rendering: pixelated; }
+html[data-skin="dungeons"] .na-chip.na-main { border-color: #efd6f4; background: linear-gradient(180deg, #4a2459, #34183f); }
+html[data-skin="dungeons"] .na-form { border-radius: 0; border: 2px solid #37323d; background: rgba(0, 0, 0, .45); }
+html[data-skin="dungeons"] .na-form:focus-within { border-color: #efd6f4; box-shadow: 0 0 0 2px #1d0c27, 0 0 20px -6px rgba(228, 142, 240, .7); }
+/* envoyer : la mini fiole d'éther (le JOUER du Camp) */
+html[data-skin="dungeons"] .na-send { border-radius: 0; border: 2px solid #efd6f4; box-shadow: 0 0 0 2px #1d0c27;
+  background: linear-gradient(180deg, #3a1d47 0 45%, #e48ef0 45%, #a43fc4); }
+html[data-skin="dungeons"] .na-send:hover { filter: brightness(1.15); box-shadow: 0 0 0 2px #1d0c27, 0 0 16px rgba(228, 142, 240, .7); }
+
+/* ---------------------------------------------------------------- console : barre « Demander à Nyxie » sur une sélection
+   Plaque carrée de la DA (filet gris, lueur d'éther), bouton principal plein d'éther, fiole du pack dans un hexagone. */
+html[data-skin="dungeons"] .con-ask { gap: 8px; padding: 6px; border-radius: 0; background: #120e16; border: 2px solid #4a4750;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .6), 0 18px 34px -14px rgba(0, 0, 0, .95), 0 0 30px -8px rgba(228, 142, 240, .55); }
+html[data-skin="dungeons"] .con-ask::before { display: none; }
+html[data-skin="dungeons"] .con-ask-main { gap: 10px; padding: 4px 12px 4px 4px; border-radius: 0; border: 2px solid #efd6f4; color: #fff;
+  font: 400 13px/1 var(--f-pixel); letter-spacing: .5px; text-transform: uppercase; text-shadow: var(--dg-ink);
+  background: linear-gradient(180deg, #e9a3f3, #c463dc 55%, #9a35b9);
+  box-shadow: 0 0 0 2px #1d0c27, 0 3px 0 2px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .18); }
+html[data-skin="dungeons"] .con-ask-main::after { width: 22%; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .28), transparent); }
+html[data-skin="dungeons"] .con-ask-main:hover { filter: brightness(1.12); box-shadow: 0 0 0 2px #1d0c27, 0 3px 0 2px rgba(0, 0, 0, .4), 0 0 18px rgba(228, 142, 240, .75); }
+html[data-skin="dungeons"] .con-ask .con-nyx { display: none; }
+html[data-skin="dungeons"] .con-nyx-hx { display: grid; place-items: center; position: relative; width: 32px; height: 36px; flex: none;
+  background: #e9e4ee; clip-path: var(--hx, polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)); }
+html[data-skin="dungeons"] .con-nyx-hx::before { content: ""; position: absolute; inset: 2px; clip-path: inherit;
+  background: radial-gradient(circle at 50% 38%, #3b2148, #150f19 72%); }
+html[data-skin="dungeons"] .con-nyx-hx .na-skin-icon { display: block; position: relative; width: 22px; height: 22px; image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); animation: dgn-bob 3s ease-in-out infinite; }
+html[data-skin="dungeons"] .con-ask-main .cnt { padding: 4px 6px 3px; border-radius: 0; font: 400 9px/1 var(--f-pixel); color: #2a1a05; text-shadow: none;
+  background: var(--dg-gold); box-shadow: 0 0 0 2px #0d0a10; }
+html[data-skin="dungeons"] .con-ask-btn { height: 34px; border-radius: 0; border: 2px solid #37323d; background: rgba(0, 0, 0, .4); color: #ece6f0;
+  font: 400 12px/1 var(--f-pixel); text-transform: uppercase; letter-spacing: .5px; box-shadow: 0 0 0 2px #0d0a10; }
+html[data-skin="dungeons"] .con-ask-btn:hover { border-color: #f1e4f7; background: rgba(228, 142, 240, .12); color: #fff; }
+html[data-skin="dungeons"] .con-ask-btn.x { font: 400 15px/1 var(--f-pixel); }
+html[data-skin="dungeons"] .console .ln.sel { background: linear-gradient(90deg, rgba(228, 142, 240, .22), rgba(228, 142, 240, .05) 70%); border-left-color: var(--dg-ether); }
+html[data-skin="dungeons"] .console .ln.sel::before { border-radius: 0; transform: rotate(45deg); background: var(--dg-ether); box-shadow: 0 0 8px var(--dg-ether); }
+
+@media (max-width: 560px) {
+  html[data-skin="dungeons"] .na-fab { width: 56px; height: 63px; }
+  html[data-skin="dungeons"] .na-fab-core .na-skin-icon { width: 34px; height: 34px; }
+}

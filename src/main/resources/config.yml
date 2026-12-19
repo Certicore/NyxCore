@@ -1,0 +1,49 @@
+# NyxCore - free web panel of the Nyx Suite
+#
+# Open the panel: type /nyx panel in game (or in the console) and click the single-use link. Your rights in the panel follow
+# your permissions (nyxcore.panel.*, given to operators by default). Want a password, or tabs closed for someone? It's all in
+# the Access page of the panel. Locked out? Type /nyx panel in the console, or delete access.json and run /nyx reload.
+# After editing this file, run /nyx reload (the web server restarts by itself when port or bind change).
+# Behind HTTPS (domain, reverse proxy) or on a Pterodactyl host: see the HTTPS and Pterodactyl guides in the documentation.
+
+panel:
+  # Port of the built-in web server. Open it in your host's firewall / panel (extra allocation) to reach it remotely.
+  # Two servers on the same machine need two different ports.
+  port: 8199
+  # Address the web server listens on. Empty = every address. 127.0.0.1 = only this machine (behind a reverse proxy).
+  bind: ""
+  # Address written in the /nyx panel link. Empty = the address the player joined with (play.example.com,
+  # an IP...) plus the panel port; from the console, or behind BungeeCord / Velocity: http://<server-ip>:<port>
+  # (localhost if server-ip is empty). Set it for HTTPS, a reverse proxy, a hosted server or a proxy network.
+  public-url: ""
+  # Cookie sent only over HTTPS: auto (when public-url starts with https://), true or false.
+  secure-cookie: auto
+  # true only behind a reverse proxy you control: the visitor IP (audit log, sessions) is read from X-Forwarded-For,
+  # and only for requests coming from a trusted proxy (this machine, plus the addresses below).
+  trust-proxy: false
+  trusted-proxies: []
+  # A session only works from the address that opened it: auto (on when public-url is plain http://), true or false.
+  lock-session-ip: auto
+  # Default language of the panel and of the plugin messages: en, fr, es or de (each user can switch in the panel menu).
+  language: en
+  # Look of the panel: new (default) = the redesigned panel with its 3D scenes; classic = the previous interface.
+  # After a change: /nyx reload, then reload the page in your browser.
+  design: new
+  # Name shown at the top of the panel. Empty = the first line of your MOTD.
+  server-name: ""
+  # How long a /nyx panel link can be used (seconds), and how long a panel session lasts (hours).
+  link-seconds: 120
+  session-hours: 12
+
+announcements:
+  # Messages sent to every player in turn (MiniMessage: <gold>, <#d36cf2>, <bold>...). Easier from the panel:
+  # Settings > Automatic announcements. After editing here, run /nyx reload.
+  enabled: false
+  interval-minutes: 10
+  messages: []
+
+textures:
+  # The panel shows the real Minecraft item, block and heart icons. They are not shipped in this jar: on first start
+  # NyxCore downloads the official Minecraft client of your server's version from Mojang (once, about 30 MB), keeps
+  # only the images it needs in plugins/NyxCore/textures/ and deletes the rest. false = never download (plain icons).
+  download: true

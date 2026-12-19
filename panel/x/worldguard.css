@@ -1,0 +1,59 @@
+/* NyxCore — page WorldGuard (x/worldguard.js) : mondes, carte, fiche de région. */
+
+.wg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wg-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.wg-worlds { display: flex; gap: 8px; flex-wrap: wrap; }
+.wg-world { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; cursor: pointer; font: 400 12px/1 var(--f-pixel); letter-spacing: .4px; color: rgba(243, 240, 234, .6);
+  background: linear-gradient(180deg, #17131b, #100c13); border: 2px solid #302b36; box-shadow: 0 0 0 2px #0a080c; transition: color .2s, border-color .2s, transform .3s var(--dg-spring); }
+.wg-world .mci { width: 22px; }
+.wg-world em { font: 400 10px/1 var(--f-pixel); color: #2a1a05; background: #8d8993; padding: 3px 5px 2px; }
+.wg-world:hover { color: #fff; border-color: #6b6772; transform: translateY(-2px); }
+.wg-world.on { color: #fff; border-color: var(--dg-lilac); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 24%, #1d1722), #120e16); box-shadow: 0 0 0 2px #0a080c, 0 0 18px -6px var(--c); }
+.wg-world.on em { background: var(--dg-gold); }
+.wg-world:disabled { opacity: .4; cursor: not-allowed; }
+
+.wg-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.wg-map-card .x-card-b { padding: 0 0 12px; }
+.wg-map { display: block; width: 100%; height: 380px; background: #0b0910; border-bottom: 2px solid rgba(255, 255, 255, .05); }
+.wg-legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 20px 0; font-size: 12px; color: var(--muted); font-weight: 700; }
+.wg-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.wg-legend i { width: 14px; height: 14px; background: color-mix(in srgb, var(--l) 30%, transparent); border: 2px solid var(--l); }
+.wg-legend i.hatch { border-color: #8d8993; background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .35) 0 2px, transparent 2px 6px); }
+
+.wg-sec { text-align: left; padding-top: 12px; border-top: 2px solid rgba(255, 255, 255, .05); }
+.wg-sec h4 { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; font: 400 12px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 #000; }
+.wg-sec h4 em { font: 400 10px/1 var(--f-pixel); color: #2a1a05; background: var(--dg-gold); padding: 3px 5px 2px; }
+.wg-sec .dim { font-size: 12.5px; margin-bottom: 8px; }
+.wg-small { padding: 7px 12px !important; font-size: 11px !important; margin-top: 4px; }
+
+.wg-quick { display: flex; flex-direction: column; gap: 6px; }
+.wg-q { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; background: rgba(0, 0, 0, .25); border: 2px solid #2b2730; }
+.wg-q .mci { width: 20px; }
+.wg-q > span:nth-child(2) { font: 700 12.5px ui-monospace, Consolas, monospace; color: var(--text); }
+
+.wg-heads { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.wg-who { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px 4px 4px; background: rgba(255, 255, 255, .04); border: 2px solid #2b2730; }
+.wg-who b { font-size: 12.5px; }
+.wg-who .mci { width: 22px; }
+
+.wg-flags { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; max-height: 280px; overflow: auto; }
+.wg-flag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto; align-items: center; gap: 8px; padding: 6px 8px; background: rgba(0, 0, 0, .25); border: 2px solid #2b2730; }
+.wg-fname { font: 700 12px ui-monospace, Consolas, monospace; color: #e9ddff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wg-fval { font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wg-fval.allow { color: #8ef08f; font-weight: 800; }
+.wg-fval.deny { color: #ff9b8f; font-weight: 800; }
+.wg-ic { width: 26px; height: 26px; display: grid; place-items: center; cursor: pointer; color: var(--text); font-weight: 800; background: #1c1820; border: 2px solid #3a3740; transition: border-color .2s, background .2s; }
+.wg-ic:hover { border-color: var(--dg-lilac); }
+.wg-ic.del:hover { background: #a8352a; border-color: #ffb4a8; }
+.wg-noflag { margin-bottom: 8px; }
+.wg-lead { margin-bottom: 12px; font-size: 13px; }
+.wg-idle .x-stats { margin-top: 8px; }
+
+@media (max-width: 640px) { .wg-map { height: 280px; } .wg-tools { width: 100%; } }
+
+/* bascule 3D / plan de la carte */
+.wg-seg { display: inline-flex; background: #0d0a10; border: 2px solid #2b2730; box-shadow: 0 0 0 2px #0a080c; }
+.wg-seg button { padding: 6px 11px 5px; border: 0; background: transparent; cursor: pointer; font: 400 10px/1 var(--f-pixel); letter-spacing: .5px; text-transform: uppercase; color: var(--dim); }
+.wg-seg button:hover:not(.on) { color: #fff; }
+.wg-seg button.on { color: #120d16; background: #f1e4f7; }
+.wg-map-card .x-voxel { border-bottom: 2px solid rgba(255, 255, 255, .05); }

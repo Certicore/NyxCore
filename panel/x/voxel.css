@@ -1,0 +1,47 @@
+/* NyxCore — carte 3D du monde (x/voxel.js) : cadre de diorama, plaques des zones, épingles des repères. */
+
+.x-voxel { --vx-h: 440px; position: relative; height: var(--vx-h); overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60% 55% at 50% 58%, rgba(228, 142, 240, .14), transparent 70%),
+    radial-gradient(90% 80% at 50% 0%, rgba(120, 140, 220, .12), transparent 70%),
+    linear-gradient(180deg, #0d0b14, #07060a); }
+.x-voxel::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(4, 3, 6, .7) 100%); }
+.vx-stage { position: absolute; inset: 0; z-index: 1; }
+.vx-stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
+.vx-stage canvas:active { cursor: grabbing; }
+.vx-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.vx-wait { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  color: var(--muted); font: 400 12px var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; background: rgba(7, 6, 10, .55); transition: opacity .5s; }
+.x-voxel.ready .vx-wait { opacity: 0; pointer-events: none; }
+
+/* plaque d'une zone : nom en police du jeu, filet de sa couleur, petite pointe vers la zone */
+.vx-tag { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; padding: 0; border: 0; background: none; will-change: transform; }
+.vx-tag b { position: absolute; left: 0; bottom: 8px; transform: translateX(-50%); display: block; white-space: nowrap; padding: 5px 9px 4px;
+  font: 400 11px/1 var(--f-pixel); letter-spacing: .5px; color: #fff; text-shadow: 0 2px 0 #000;
+  background: rgba(13, 10, 16, .9); border: 2px solid var(--c); box-shadow: 0 0 0 2px #0a080c, 0 0 14px -4px var(--c); transition: background .2s, color .2s, transform .3s var(--dg-spring); }
+.vx-tag b::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 8px; height: 8px; margin-left: -4px; background: var(--c); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.vx-tag:hover b, .vx-tag.hot b { transform: translateX(-50%) translateY(-3px); background: color-mix(in srgb, var(--c) 30%, #120d16); }
+.vx-tag.on b { color: #120d16; background: #f1e4f7; border-color: #fff; text-shadow: none; box-shadow: 0 0 0 2px #0a080c, 0 0 22px -2px var(--c); }
+
+/* épingle d'un repère (PNJ, hologramme, warp…) : goutte de sa couleur cerclée de blanc, l'objet dedans */
+.vx-pin { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; padding: 0; border: 0; background: none; will-change: transform; }
+.vx-pin i { position: absolute; left: -19px; bottom: 0; width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c); border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #0a080c, 0 6px 10px rgba(0, 0, 0, .5), 0 0 16px -2px var(--c); transition: transform .3s var(--dg-spring); }
+.vx-pin i .mci { width: 22px; transform: rotate(45deg); filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .55)); }
+.vx-pin > span { position: absolute; left: 0; bottom: 46px; transform: translateX(-50%); white-space: nowrap; padding: 4px 7px 3px;
+  font: 400 10px/1 var(--f-pixel); color: #fff; text-shadow: 0 2px 0 #000; background: rgba(13, 10, 16, .88); border: 2px solid #37323d; opacity: 0; transition: opacity .2s; }
+.vx-pin:hover i, .vx-pin.on i { transform: rotate(-45deg) scale(1.18) translate(2px, -2px); }
+.vx-pin:hover > span, .vx-pin.on > span { opacity: 1; }
+
+/* boutons de la carte */
+.vx-ui { position: absolute; right: 12px; top: 12px; z-index: 6; display: flex; flex-direction: column; gap: 6px; }
+.vx-b { width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer; font: 400 16px/1 var(--f-pixel); color: #fff;
+  background: linear-gradient(180deg, #1a151e, #120e16); border: 2px solid #37323d; box-shadow: 0 0 0 2px #0a080c, 0 4px 0 2px rgba(0, 0, 0, .35);
+  transition: border-color .2s, transform .3s var(--dg-spring); }
+.vx-b:hover { border-color: var(--dg-lilac); transform: translateY(-2px); }
+.vx-hint { position: absolute; left: 14px; bottom: 12px; z-index: 6; font: 700 11px var(--f-body); color: rgba(243, 240, 234, .55); pointer-events: none; }
+
+@media (max-width: 640px) { .x-voxel { --vx-h: 320px; } .vx-hint { display: none; } }
+.x-voxel.instant .vx-wait { transition: none; }

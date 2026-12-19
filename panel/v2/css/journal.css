@@ -1,0 +1,35 @@
+/* Nouveau design : styles propres à la page « journal ». */
+/* Les boutons de la maquette, sur les quatre pages Tableau, Réglages, Journal et Accès : dans base.css,
+   « .n2-scope button { font: inherit } » passe devant .nbtn et .nib (police et couleur perdues). À la même force
+   qu'elle, et après elle : les variantes (.go, .bad, .sm, :hover) restent devant. */
+:where(.n2-tableau, .n2-reglages, .n2-journal, .n2-acces) button.nbtn { font: 800 12px/1 var(--f); color: var(--text); }
+:where(.n2-tableau, .n2-reglages, .n2-journal, .n2-acces) button.nib { font: 800 13px/1 var(--f); color: var(--muted); }
+/* la tête « console / RCON » (aussi utilisée par le Tableau et l'Accès) */
+.n2-page .n2-console { width: 32px; height: 32px; flex: none; display: inline-grid; place-items: center; background: #231019; box-shadow: 0 0 0 2px var(--teal), 0 0 0 4px #0b0a0d; }
+.n2-page .n2-console img { width: 22px; height: 22px; image-rendering: pixelated; }
+.n2-page .n2-console.sm { width: 24px; height: 24px; }
+.n2-page .n2-console.sm img { width: 16px; height: 16px; }
+.n2-page .jrow .head, .n2-page .nsess .head, .n2-page .ac-me .head, .n2-page .nwl .head, .n2-page .tb-heads .head { border-radius: 0; }
+.n2-page .jrow .head { margin-left: 4px; }
+.n2-page .jrow .n2-console { margin-left: 4px; }
+
+/* « via Nyxie » et les commandes dans les phrases du journal */
+.n2-page .jrow p .tag.via { display: inline-block; margin-left: 8px; padding: 2px 6px 1px; font: 800 9.5px/1.2 var(--f); letter-spacing: .8px; text-transform: uppercase; color: var(--lilac); background: rgba(228, 142, 240, .14); border: 2px solid rgba(228, 142, 240, .4); border-radius: 0; vertical-align: 1px; }
+.n2-page .jrow p .mono { font: 700 12px var(--f-mono); color: var(--lilac); }
+.n2-page .jrow p { overflow-wrap: anywhere; }
+
+.n2-journal .bar-top .ph { flex: none; }
+.n2-journal .jn-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.n2-journal .jn-card { padding-top: 6px; }
+.n2-journal .jn-day .h { position: sticky; top: 0; z-index: 2; margin: 0; padding: 12px 0 10px; background: linear-gradient(180deg, #16121b 78%, rgba(22, 18, 27, 0)); }
+.n2-journal .jn-day + .jn-day { margin-top: 8px; }
+.n2-journal .jn-empty { padding: 16px 6px; }
+.n2-journal .jn-lead { font-size: 13px; }
+.n2-journal .jn-lead .mono { font: 700 12px var(--f-mono); color: var(--lilac); overflow-wrap: anywhere; }
+@media (max-width: 1240px) {
+  .n2-journal .jn-day .h { position: static; background: none; }
+}
+@media (max-width: 720px) {
+  .n2-journal .jrow code, .n2-journal .jrow time { grid-column: 2; }
+}
+html.n2-flat .n2-journal .nslot { display: none; }

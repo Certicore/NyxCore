@@ -1,0 +1,21 @@
+/* Nouveau design : styles propres à la page « modules » (la grille et les effets sont dans pages.css). */
+/* la carte est un lien : toute sa surface mène à la page du module */
+.n2-modules a.modc { display: block; color: var(--text); text-decoration: none; }
+.n2-modules a.modc:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+.n2-modules .modc[hidden] { display: none; }
+.n2-modules .modc:hover .nbtn:not(.go) { border-color: var(--lilac); background: #221b2a; box-shadow: 0 0 0 2px #060508, 0 0 22px -4px var(--ether); }
+.n2-modules .modc:hover .nbtn.go { filter: brightness(1.12); }
+/* l'emblème à plat : visible tant que l'objet en volume n'est pas là (ou sans WebGL) */
+.n2-modules .md-flat { position: absolute; left: 50%; top: 50%; z-index: 2; width: 48px; height: 48px; margin: -24px 0 0 -24px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); }
+.n2-modules .modc.bientot .md-flat { opacity: .55; }
+.n2-modules .md-3d .md-flat { display: none; }
+.n2-modules .md-none { padding: 18px 4px; }
+/* le cadenas, sur la ligne de l'état : à côté d'un long nom (« NyxModeration ») il sortait de la carte */
+.n2-modules .mod-t { position: relative; }
+.n2-modules .verrou { position: absolute; right: 0; bottom: 6px; margin: 0; }
+@media (max-width: 720px) {
+  .n2-modules .mods { padding: 10px 12px; }
+  .n2-modules .mods-g { grid-template-columns: minmax(0, 1fr); }
+  .n2-modules .mods-h .fil { margin-left: 0; flex-wrap: wrap; }
+  .n2-modules .mod-id h3 { font-size: 20px; }
+}

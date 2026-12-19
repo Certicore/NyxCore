@@ -1,0 +1,121 @@
+name: NyxCore
+version: '${version}'
+main: fr.nyxstudio.nyxcore.NyxCore
+api-version: '1.21.11'
+author: NyxStudio
+description: 'Free web panel for your server: live dashboard, players, console, MOTD, audit log. Nyx Suite modules plug into it.'
+# intégrations : aucune n'est obligatoire, NyxCore démarre seulement après elles quand elles sont là
+softdepend: [Vault, Essentials, LuckPerms, WorldEdit, FastAsyncWorldEdit, WorldGuard, MythicMobs, Oraxen, Nexo, ItemsAdder, ModelEngine,
+  Citizens, CoreProtect, Multiverse-Core, PlaceholderAPI, DecentHolograms, Shopkeepers, MMOItems]
+website: ''
+commands:
+  nyx:
+    description: NyxCore web panel
+    usage: /nyx <panel|reload|sessions>
+    permission: nyxcore.panel
+permissions:
+  nyxcore.panel:
+    description: Open the web panel (/nyx panel)
+    default: op
+  nyxcore.panel.players:
+    description: See the players, their inventory and stats
+    default: op
+  nyxcore.panel.players.manage:
+    description: Kick, message, heal and teleport to players from the panel
+    default: op
+  nyxcore.panel.players.give:
+    description: Give items to players from the panel
+    default: op
+  nyxcore.panel.players.gamemode:
+    description: Change the game mode of players from the panel
+    default: op
+  nyxcore.panel.players.money:
+    description: Give or take money from players (Vault economy)
+    default: op
+  nyxcore.panel.players.groups:
+    description: Add or remove LuckPerms groups of players (only groups weaker than your own)
+    default: op
+  nyxcore.panel.regions:
+    description: See WorldGuard regions and switch their PvP and build flags
+    default: op
+  nyxcore.panel.mobs:
+    description: Spawn MythicMobs mobs next to players
+    default: op
+  nyxcore.panel.console:
+    description: Read the console
+    default: op
+  nyxcore.panel.console.execute:
+    description: Run commands from the panel console
+    default: op
+  nyxcore.panel.settings:
+    description: Change the MOTD, game rules, whitelist and announcements; see and close panel sessions
+    default: op
+  nyxcore.panel.audit:
+    description: Read the audit log
+    default: op
+  nyxcore.panel.integ.mythicmobs:
+    description: 'MythicMobs: mobs, items and spawners'
+    default: op
+  nyxcore.panel.integ.oraxen:
+    description: 'Oraxen: custom items, give and pack'
+    default: op
+  nyxcore.panel.integ.worldguard:
+    description: 'WorldGuard: create, edit and delete regions, flags, owners and members'
+    default: op
+  nyxcore.panel.integ.essentials:
+    description: 'EssentialsX: warps, homes, kits, jails, mutes and bans'
+    default: op
+  nyxcore.panel.integ.vault:
+    description: 'Vault: balances, payments and the richest players'
+    default: op
+  nyxcore.panel.integ.luckperms:
+    description: 'LuckPerms: groups, their permissions, members and tracks (permissions only by panel admins)'
+    default: op
+  nyxcore.panel.integ.modelengine:
+    description: 'ModelEngine: models, their animations and the mobs that use them'
+    default: op
+  nyxcore.panel.integ.citizens:
+    description: 'Citizens: create, edit, move and delete NPCs'
+    default: op
+  nyxcore.panel.integ.nexo:
+    description: 'Nexo: custom items, give and pack'
+    default: op
+  nyxcore.panel.integ.itemsadder:
+    description: 'ItemsAdder: custom items, give and pack'
+    default: op
+  nyxcore.panel.integ.worldedit:
+    description: 'WorldEdit / FAWE: schematics and area edits'
+    default: op
+  nyxcore.panel.integ.coreprotect:
+    description: 'CoreProtect: look up and roll back block changes'
+    default: op
+  nyxcore.panel.integ.multiverse:
+    description: 'Multiverse: create, load, edit and delete worlds'
+    default: op
+  nyxcore.panel.integ.placeholderapi:
+    description: 'PlaceholderAPI: expansions and placeholder tester'
+    default: op
+  nyxcore.panel.integ.decentholograms:
+    description: 'DecentHolograms: create, edit and delete holograms'
+    default: op
+  nyxcore.panel.integ.shopkeepers:
+    description: 'Shopkeepers: create, move and delete shops, and edit their trades'
+    default: op
+  nyxcore.panel.integ.mmoitems:
+    description: 'MMOItems: give, create, edit and delete items'
+    default: op
+  nyxcore.panel.items.create:
+    description: 'Create custom items, blocks and furniture in the Oraxen, Nexo and ItemsAdder pages (quick-create wizard); also needs the page permission'
+    default: op
+  nyxcore.panel.perf:
+    description: See the Performance page and scan the server
+    default: op
+  nyxcore.panel.perf.fix:
+    description: Apply and undo optimizations from the Performance page
+    default: op
+  nyxcore.admin:
+    description: /nyx reload and /nyx sessions (see and close panel sessions)
+    default: op
+  nyxcore.panel.modules:
+    description: Use the tabs of the installed Nyx Suite modules (NyxGUI, NyxRanks...)
+    default: op

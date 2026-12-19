@@ -1,0 +1,236 @@
+/* Nouveau design : Nyxie, l'assistant du panneau (assistant/assistant.js, inchangé), habillée comme la maquette
+   : fiche de dialogue à droite, fiole sur son socle en tête, messages et cartes.
+   Habillage seulement : même HTML, mêmes états. Tout part de #nyx-assistant-root, plus fort que assistant.css,
+   pro.css, dungeons.css et dungeons-nyxie.css sans !important. Chargé par index.html seulement.
+   La grande fiole de l'en-tête suit les états de Nyxie (:has sur .na-nyx[data-state]) ; la petite, assise près de son
+   dernier message, reste celle qu'on survole et qu'on tapote (assistant.js l'y assoit). */
+#nyx-assistant-root {
+  --orn: #8d8993; --lilac: #f1e4f7; --ether: #e48ef0; --gold: #f5c74b; --green: #54d35c; --red: #e5594a; --text: #f3f0ea; --muted: #bdb7ad; --dim: #8a847c;
+  --f: "Manrope", system-ui, sans-serif; --f-px: "Minecraft", "Pixelify Sans", ui-monospace, monospace; --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ink: 2px 2px 0 #120d16, -1px -1px 0 #120d16, 1px -1px 0 #120d16, -1px 1px 0 #120d16, 0 4px 0 rgba(0, 0, 0, .55);
+  --spring: cubic-bezier(.2, 1.5, .35, 1);
+  --hexa: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --c-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v2H2v14H0zM18 0h2v2h-2zM0 18h2v2H0zM6 6h4v4H6z'/%3E%3C/svg%3E");
+  --c-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' shape-rendering='crispEdges'%3E%3Cpath transform='translate(22 0) scale(-1 1)' d='M0 0h16v2H2v14H0zM18 0h2v2h-2zM0 18h2v2H0zM6 6h4v4H6z'/%3E%3C/svg%3E");
+  --c-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' shape-rendering='crispEdges'%3E%3Cpath transform='translate(0 22) scale(1 -1)' d='M0 0h16v2H2v14H0zM18 0h2v2h-2zM0 18h2v2H0zM6 6h4v4H6z'/%3E%3C/svg%3E");
+  --c-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' shape-rendering='crispEdges'%3E%3Cpath transform='translate(22 22) scale(-1 -1)' d='M0 0h16v2H2v14H0zM18 0h2v2h-2zM0 18h2v2H0zM6 6h4v4H6z'/%3E%3C/svg%3E");
+  --na-fp: var(--f-px); --na-fl: var(--f); --na-fb: var(--f); --na-text: var(--text); --na-muted: var(--muted); --na-dim: var(--dim);
+  font-family: var(--f); color: var(--text);
+}
+/* les étiquettes de gravité des lignes expliquées, dans la langue du panneau (<html lang>) */
+#nyx-assistant-root { --sev-ok: "Normal"; --sev-info: "Info"; --sev-warn: "To watch"; --sev-bad: "Problem"; }
+html:lang(fr) #nyx-assistant-root { --sev-warn: "À surveiller"; --sev-bad: "Problème"; }
+html:lang(es) #nyx-assistant-root { --sev-warn: "A vigilar"; --sev-bad: "Problema"; }
+html:lang(de) #nyx-assistant-root { --sev-warn: "Beobachten"; --sev-bad: "Problem"; }
+
+/* ------------------------------------------------------------------ le bouton : la fiole dans son hexagone -- */
+#nyx-assistant-root .na-fab { right: 26px; bottom: 58px; width: 72px; height: 82px; animation: nxs-bob 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .4)) drop-shadow(0 0 18px rgba(228, 142, 240, .35)); transition: transform .45s var(--spring), opacity .25s, filter .25s, right .3s, bottom .3s; }
+#nyx-assistant-root .na-fab:hover { transform: translateY(-3px) rotate(-3deg); filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .4)) drop-shadow(0 0 26px var(--ether)); }
+#nyx-assistant-root .na-fab:active { transform: scale(.94); }
+#nyx-assistant-root .na-fab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 0; }
+#nyx-assistant-root .na-fab-core { background: #e9e4ee; clip-path: var(--hexa); }
+#nyx-assistant-root .na-fab-core::before { content: ""; position: absolute; inset: 3px; clip-path: var(--hexa); background: radial-gradient(circle at 50% 38%, #3b2c48, #15111b 75%); }
+#nyx-assistant-root .na-fab:hover .na-fab-core { background: var(--ether); }
+#nyx-assistant-root .na-fab-core .na-skin-icon { width: 46px; height: 46px; }
+#nyx-assistant-root .na-fab-badge { top: -2px; left: auto; right: -10px; padding: 4px 7px 3px; border-radius: 0; font: 800 9px/1 var(--f); letter-spacing: 1px; color: #2a1a05; background: var(--gold); box-shadow: 0 0 0 2px #060508; }
+/* ouverte : la fiche a son bouton fermer, le bouton s'efface (il reste là pour le clavier : N, Échap) */
+#nyx-assistant-root.is-open .na-fab { opacity: 0; transform: scale(0) rotate(40deg); pointer-events: none; animation: none; }
+#nyx-assistant-root.is-open .na-fab-badge { opacity: 0; }
+/* le Camp n'a pas de barre du bas : le bouton se range dans le coin, plus petit, hors des tuiles */
+#nyx-assistant-root[data-page="home"] .na-fab { right: 10px; bottom: 8px; width: 58px; height: 66px; }
+#nyx-assistant-root[data-page="home"] .na-fab-core .na-skin-icon { width: 36px; height: 36px; }
+
+#nyx-assistant-root .na-hint { right: 112px; bottom: 80px; max-width: 250px; padding: 11px 14px 10px; border-radius: 0; font: 700 13px/1.35 var(--f); color: #fff; background: #17121d; border: 2px solid var(--lilac);
+  box-shadow: 0 0 0 2px #060508, 0 0 24px -4px var(--ether); }
+#nyx-assistant-root .na-hint::after { content: ""; position: absolute; right: -9px; bottom: 12px; width: 12px; height: 12px; background: #17121d; border: solid var(--lilac); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+#nyx-assistant-root .na-hint b { color: var(--ether); }
+#nyx-assistant-root[data-page="home"] .na-hint { right: 86px; bottom: 24px; }
+
+/* ------------------------------------------------------------------ la fiche de dialogue -- */
+#nyx-assistant-root .na-panel { right: 20px; top: 92px; bottom: 54px; width: 440px; max-width: calc(100vw - 24px); height: auto; max-height: none; border-radius: 0; border: 2px solid #4a4750;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 140px), rgba(18, 15, 23, .96);
+  box-shadow: 0 0 0 2px #060508, inset 0 0 0 2px rgba(0, 0, 0, .45), 0 0 40px -12px rgba(228, 142, 240, .4), 0 26px 50px -18px rgba(0, 0, 0, .75);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25); transition: none; }
+#nyx-assistant-root[data-page="home"] .na-panel { bottom: 16px; height: auto; max-height: none; }
+/* les équerres à méandre des cadres Donjons */
+#nyx-assistant-root .na-panel::before { content: ""; display: block; position: absolute; inset: 5px; z-index: 5; padding: 0; border-radius: 0; pointer-events: none; background: var(--orn); animation: none;
+  -webkit-mask: var(--c-tl) left top / 22px 22px no-repeat, var(--c-tr) right top / 22px 22px no-repeat, var(--c-bl) left bottom / 22px 22px no-repeat, var(--c-br) right bottom / 22px 22px no-repeat;
+  mask: var(--c-tl) left top / 22px 22px no-repeat, var(--c-tr) right top / 22px 22px no-repeat, var(--c-bl) left bottom / 22px 22px no-repeat, var(--c-br) right bottom / 22px 22px no-repeat;
+  -webkit-mask-composite: source-over; mask-composite: add; }
+
+/* ------------------------------------------------------------------ l'en-tête : la fiole sur son socle -- */
+#nyx-assistant-root .na-head { position: relative; gap: 14px; padding: 12px 16px 12px 12px; border-bottom: 2px solid rgba(255, 255, 255, .07); overflow: hidden; }
+#nyx-assistant-root .na-avatar { position: relative; z-index: 0; width: 104px; height: 100px; flex: none; display: grid; place-items: center; background: none; border: 0; border-radius: 0; clip-path: none; box-shadow: none; }
+#nyx-assistant-root .na-avatar::before { content: ""; position: absolute; z-index: -1; inset: auto; left: 50%; top: 46%; width: 320px; height: 320px; margin: -160px; clip-path: none;
+  background: repeating-conic-gradient(rgba(228, 142, 240, .2) 0 7deg, transparent 7deg 16deg); animation: nxs-spin 50s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 48%); mask: radial-gradient(circle, #000 10%, transparent 48%); }
+#nyx-assistant-root .na-avatar::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: 4px; width: 70px; height: 16px; margin-left: -37px; border: 2px solid rgba(241, 228, 247, .5); border-radius: 50%;
+  box-shadow: 0 0 14px var(--ether), inset 0 0 10px rgba(228, 142, 240, .5); }
+#nyx-assistant-root .na-avatar .na-skin-icon { width: 80px; height: 80px; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .4)) drop-shadow(0 0 16px rgba(228, 142, 240, .5));
+  animation: nxs-float 3.2s ease-in-out infinite; transition: filter .3s; }
+/* ses états, lus sur la petite fiole de la conversation */
+#nyx-assistant-root .na-panel:has(.na-nyx[data-state^="happy"]) .na-avatar .na-skin-icon { animation: nxs-happy .5s var(--spring); filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .4)) drop-shadow(0 0 26px #f6c8fb); }
+#nyx-assistant-root .na-panel:has(.na-nyx[data-state^="surprised"]) .na-avatar .na-skin-icon { animation: nxs-happy .4s var(--spring); }
+#nyx-assistant-root .na-panel:has(.na-nyx[data-state^="sleep"]) .na-avatar .na-skin-icon { animation-duration: 6s; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .4)) saturate(.6) brightness(.8); }
+#nyx-assistant-root .na-panel:has(.na-nyx[data-state~="talk"]) .na-avatar .na-skin-icon { animation: nxs-talk .5s ease-in-out infinite; }
+/* elle réfléchit : des lettres de la table d'enchantement tournent autour d'elle */
+#nyx-assistant-root .na-head::before { content: ""; position: absolute; left: 14px; top: 50%; width: 100px; height: 100px; margin-top: -52px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: url("../../assets/mc/particle/sga_a.png") 50% 0 / 14px 14px no-repeat, url("../../assets/mc/particle/sga_c.png") 100% 50% / 14px 14px no-repeat,
+    url("../../assets/mc/particle/sga_e.png") 50% 100% / 14px 14px no-repeat, url("../../assets/mc/particle/sga_g.png") 0 50% / 14px 14px no-repeat;
+  image-rendering: pixelated; filter: brightness(1.7) drop-shadow(0 0 4px var(--ether)); animation: nxs-spin 5s linear infinite; }
+#nyx-assistant-root .na-panel:has(.na-typing, .na-ic .na-spin) .na-head::before { opacity: 1; }
+#nyx-assistant-root .na-panel:has(.na-typing, .na-ic .na-spin) .na-avatar::before { animation-duration: 9s; }
+
+#nyx-assistant-root .na-id { position: relative; z-index: 1; }
+#nyx-assistant-root .na-title strong { font: 400 24px/1.1 var(--f-px); letter-spacing: 1px; text-transform: uppercase; white-space: normal; background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: var(--ink); }
+#nyx-assistant-root .na-tag, #nyx-assistant-root .na-dot { display: none; }
+#nyx-assistant-root .na-sub { margin-top: 8px; font: 800 10.5px/1.35 var(--f); letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); white-space: normal; }
+#nyx-assistant-root .na-close { position: relative; z-index: 6; width: 30px; height: 30px; padding: 0; border-radius: 0; border: 2px solid #3a3740; background: rgba(0, 0, 0, .35); color: var(--text); }
+#nyx-assistant-root .na-close:hover { transform: none; border-color: var(--lilac); background: #221b2a; box-shadow: 0 0 14px -4px var(--ether); }
+#nyx-assistant-root .na-close svg { width: 12px; height: 12px; }
+
+/* ------------------------------------------------------------------ la conversation -- */
+#nyx-assistant-root .na-thread { gap: 12px; padding: 16px 14px 10px; -webkit-user-select: text; user-select: text; }
+#nyx-assistant-root .na-thread::-webkit-scrollbar { width: 10px; }
+#nyx-assistant-root .na-thread::-webkit-scrollbar-thumb { border-radius: 0; background: #3a3740; border: 3px solid transparent; background-clip: content-box; }
+#nyx-assistant-root .na-msg.na-bot { gap: 8px; }
+#nyx-assistant-root .na-bubble { padding: 10px 13px; border-radius: 0; font: 600 13.5px/1.5 var(--f); color: #e9e4ee; background: rgba(255, 255, 255, .05); border: 0; border-left: 3px solid var(--ether); box-shadow: none; }
+#nyx-assistant-root .na-bot > .na-bubble { max-width: calc(100% - 46px); }
+#nyx-assistant-root .na-me .na-bubble { color: #fff; font-weight: 700; background: #3a1d4a; border: 2px solid var(--ether); box-shadow: none; }
+#nyx-assistant-root .na-bubble strong { color: #fff; font-weight: 800; }
+#nyx-assistant-root .na-bubble code, #nyx-assistant-root .na-xrow p code { padding: 0 3px; border-radius: 0; font: 600 12px var(--f-mono); color: var(--ether); background: rgba(0, 0, 0, .35); }
+#nyx-assistant-root .na-caret { background: var(--ether); }
+#nyx-assistant-root .na-bubble.na-typing { padding: 14px 14px 14px 12px; gap: 8px; }
+#nyx-assistant-root .na-typing i { width: 8px; height: 8px; border-radius: 0; background: var(--ether); rotate: 45deg; transform: none; box-shadow: 0 0 8px var(--ether); animation-name: nxs-dot; animation-duration: .9s; }
+#nyx-assistant-root .na-typing i:nth-child(2) { animation-delay: .15s; }
+#nyx-assistant-root .na-typing i:nth-child(3) { animation-delay: .3s; }
+
+/* la petite fiole, près de son dernier message */
+#nyx-assistant-root .na-nyx, #nyx-assistant-root .na-nyx-sp { width: 38px; }
+#nyx-assistant-root .na-nyx { height: 46px; }
+#nyx-assistant-root .na-nyx canvas { left: -5px; bottom: -4px; width: 48px; height: 80px; }
+#nyx-assistant-root .na-nyx::before { width: 34px; height: 8px; margin-left: -17px; }
+#nyx-assistant-root .na-nyx .na-skin-icon { bottom: 4px; width: 34px; height: 34px; margin-left: -17px; }
+#nyx-assistant-root .na-nyx[data-state^="sleep"]::after { bottom: 38px; margin-left: 8px; }
+#nyx-assistant-root .na-quip { left: 28px; bottom: 46px; padding: 8px 11px 7px; border-radius: 0; font: 800 12.5px/1.35 var(--f); color: #1d0c27; background: #fbf4ff; }
+
+/* ------------------------------------------------------------------ les boutons de ses messages -- */
+#nyx-assistant-root .na-acts { gap: 9px; margin-top: 11px; }
+#nyx-assistant-root .na-act { justify-content: center; gap: 8px; min-height: 34px; padding: 4px 14px 7px; border-radius: 0; font: 800 11px/1.25 var(--f); letter-spacing: 1px; text-transform: uppercase; text-shadow: none; color: #0b140c;
+  border: 2px solid #b6f7b8; background: linear-gradient(180deg, #6fe076, #3fae49); box-shadow: 0 0 0 2px #060508, inset 0 -5px 0 #2a7d31, inset 0 3px 0 rgba(255, 255, 255, .3); }
+#nyx-assistant-root .na-act:hover { transform: translateY(-2px); border-color: #dcffdd; background: linear-gradient(180deg, #84ec8a, #49bd53); box-shadow: 0 0 0 2px #060508, inset 0 -5px 0 #2a7d31, inset 0 3px 0 rgba(255, 255, 255, .35), 0 0 24px rgba(84, 211, 92, .5); }
+#nyx-assistant-root .na-act img { width: 16px; height: 16px; }
+#nyx-assistant-root .na-act.na-ghost { padding-bottom: 4px; color: var(--text); border-color: #5d5963; background: rgba(12, 11, 15, .82); box-shadow: 0 0 0 2px #060508; }
+#nyx-assistant-root .na-act.na-ghost:hover { border-color: var(--lilac); background: #221b2a; box-shadow: 0 0 0 2px #060508, 0 0 22px -4px var(--ether); }
+#nyx-assistant-root .na-plan.na-danger .na-act.na-go { color: #fff; border-color: #ff9c8f; background: linear-gradient(180deg, #ee6a5a, #c8463a); box-shadow: 0 0 0 2px #060508, inset 0 -5px 0 #8a2a20, inset 0 3px 0 rgba(255, 255, 255, .22); }
+#nyx-assistant-root .na-plan.na-danger .na-act.na-go:hover { box-shadow: 0 0 0 2px #060508, inset 0 -5px 0 #8a2a20, 0 0 24px rgba(229, 89, 74, .55); }
+#nyx-assistant-root .na-act[disabled] { opacity: .45; cursor: default; transform: none; }
+
+/* ------------------------------------------------------------------ les cartes : diagnostic, lignes lues, action -- */
+#nyx-assistant-root .na-diag { padding: 13px 14px 12px; border-radius: 0; background: rgba(0, 0, 0, .38); border: 2px solid #37323d; box-shadow: 0 0 0 2px #060508; }
+#nyx-assistant-root .na-diag-head { gap: 9px; margin-bottom: 10px; }
+#nyx-assistant-root .na-diag:not(.na-plan) .na-diag-head img { display: none; }
+#nyx-assistant-root .na-plan .na-diag-head img { width: 20px; height: 20px; }
+#nyx-assistant-root .na-diag-head span { font: 800 10.5px/1.25 var(--f); letter-spacing: 1.5px; text-transform: uppercase; text-shadow: none; color: var(--gold); }
+#nyx-assistant-root .na-diag-head em { font: 400 14px/1 var(--f-px); color: #fff; }
+#nyx-assistant-root .na-prog { height: 10px; margin-bottom: 8px; border-radius: 0; background: #1d0c27; border: 2px solid #efd6f4; box-shadow: 0 0 0 2px #0b0a0d; }
+#nyx-assistant-root .na-prog i { border-radius: 0; background: linear-gradient(180deg, #f4b8f8, #de6cec 50%, #a63fd0); box-shadow: 0 0 10px var(--ether); }
+
+/* l'icône d'état, dans son hexagone */
+#nyx-assistant-root .na-ic { position: relative; width: 30px; height: 34px; display: grid; place-items: center; border-radius: 0; background: #e9e4ee; clip-path: var(--hexa); }
+#nyx-assistant-root .na-ic::before { content: ""; position: absolute; inset: 2px; clip-path: var(--hexa); background: radial-gradient(circle at 50% 35%, #3b2c48, #15111b 75%); }
+#nyx-assistant-root .na-ic svg { position: relative; width: 18px; height: 18px; }
+#nyx-assistant-root .na-ic .na-spin { position: relative; width: 12px; height: 12px; border-radius: 0; border-width: 2px; }
+
+#nyx-assistant-root .na-row { grid-template-columns: auto 1fr auto; gap: 10px; padding: 7px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+#nyx-assistant-root .na-row-l b { font: 800 10px/1.3 var(--f); letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+#nyx-assistant-root .na-row-l small { margin-top: 3px; font: 600 11.5px/1.35 var(--f); color: var(--dim); }
+#nyx-assistant-root .na-row-v { font: 400 16px/1.2 var(--f-px); text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 #000; }
+#nyx-assistant-root .na-row[data-s="warn"] .na-row-v { color: var(--gold); }
+#nyx-assistant-root .na-row[data-s="bad"] .na-row-v { color: #ff8b7c; }
+#nyx-assistant-root .na-row[data-s="info"] .na-row-v { color: var(--lilac); font-size: 13px; white-space: normal; max-width: 130px; }
+#nyx-assistant-root .na-diag-sum { gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 0; border: 0; border-left: 3px solid var(--ether); background: rgba(255, 255, 255, .05); }
+#nyx-assistant-root .na-diag-sum strong { font: 400 24px/1 var(--f-px); background: none; color: #fff; -webkit-text-fill-color: currentColor; text-shadow: var(--ink); }
+#nyx-assistant-root .na-diag-sum span { font: 600 12.5px/1.45 var(--f); color: var(--muted); }
+#nyx-assistant-root .na-diag-sum span b { color: #fff; }
+
+#nyx-assistant-root .na-xrow { grid-template-columns: auto 1fr; gap: 12px; padding: 10px 0; border: 0; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+#nyx-assistant-root .na-xrow .na-ic { margin-top: 0; }
+#nyx-assistant-root .na-xrow > div { min-width: 0; }
+#nyx-assistant-root .na-xrow b { display: flow-root; font: 800 13px/1.35 var(--f); color: #fff; }
+#nyx-assistant-root .na-xrow b small { font: 800 10px var(--f); color: var(--muted); }
+#nyx-assistant-root .na-xrow p { margin-top: 4px; font: 600 12.5px/1.5 var(--f); color: var(--muted); overflow-wrap: anywhere; }
+#nyx-assistant-root .na-xrow p strong { color: #fff; font-weight: 800; }
+#nyx-assistant-root .na-xrow[data-s] > div::before { float: right; margin: 0 0 4px 8px; padding: 4px 7px 3px; font: 800 9px/1 var(--f); letter-spacing: .8px; text-transform: uppercase; color: #0b140c; background: var(--green); content: var(--sev-ok); }
+#nyx-assistant-root .na-xrow[data-s="info"] > div::before { content: var(--sev-info); color: #1d0c27; background: var(--lilac); }
+#nyx-assistant-root .na-xrow[data-s="warn"] > div::before { content: var(--sev-warn); color: #2a1a05; background: var(--gold); }
+#nyx-assistant-root .na-xrow[data-s="bad"] > div::before { content: var(--sev-bad); color: #fff; background: var(--red); }
+
+/* les lignes de la console citées dans la question */
+#nyx-assistant-root .na-quoting { width: 92%; }
+#nyx-assistant-root .na-quote { margin-top: 8px; padding: 7px 0; border: 0; border-radius: 0; background: rgba(4, 4, 6, .6); font: 500 11px/1.75 var(--f-mono); }
+#nyx-assistant-root .na-quote > div { padding: 0 9px; border-left: 3px solid transparent; color: #cfc9d6; }
+#nyx-assistant-root .na-quote > .na-q-WARN { color: #f3d58a; border-left-color: var(--gold); }
+#nyx-assistant-root .na-quote > .na-q-ERROR { color: #ffb0a6; border-left-color: var(--red); }
+#nyx-assistant-root .na-quote > .na-q-more { color: var(--dim); font-style: normal; }
+
+/* la carte d'une action proposée : rien ne part avant « Valider » */
+#nyx-assistant-root .na-plan-rows > div { padding: 8px 0; border: 0; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+#nyx-assistant-root .na-plan-rows small { font: 800 10px/1.3 var(--f); letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+#nyx-assistant-root .na-plan-rows b { font: 800 13.5px/1.35 var(--f); color: #fff; } /* valeurs libres (message, raison) : lisibles */
+#nyx-assistant-root .na-plan-state { margin-top: 10px; font: 800 10.5px/1.35 var(--f); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+#nyx-assistant-root .na-plan.na-danger { border-color: #a23d32; }
+#nyx-assistant-root .na-plan[data-state="done"] { border-color: #2f8f37; }
+#nyx-assistant-root .na-plan[data-state="done"] .na-plan-state { color: var(--green); }
+#nyx-assistant-root .na-plan[data-state="fail"] { border-color: #a23d32; }
+#nyx-assistant-root .na-plan[data-state="fail"] .na-plan-state { color: #ff8b7c; }
+
+/* ------------------------------------------------------------------ suggestions et saisie -- */
+#nyx-assistant-root .na-chips { gap: 8px; padding: 10px 14px 4px; }
+#nyx-assistant-root .na-chip { height: 30px; padding: 2px 11px 0; border-radius: 0; font: 800 10.5px/1 var(--f); letter-spacing: .6px; color: var(--lilac); background: rgba(228, 142, 240, .1); border: 2px solid rgba(228, 142, 240, .45); box-shadow: none; }
+#nyx-assistant-root .na-chip:hover { transform: translateY(-2px); color: #fff; background: rgba(228, 142, 240, .25); border-color: var(--lilac); box-shadow: none; }
+#nyx-assistant-root .na-chip.na-main { background: rgba(228, 142, 240, .24); border-color: var(--ether); }
+#nyx-assistant-root .na-chip i { display: none; }
+#nyx-assistant-root .na-form { height: 46px; margin: 8px 14px 14px; padding: 0 5px 0 12px; gap: 10px; border-radius: 0; background: rgba(0, 0, 0, .45); border: 2px solid #3a3740; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35); }
+#nyx-assistant-root .na-form:focus-within { border-color: var(--ether); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 3px rgba(228, 142, 240, .18); }
+#nyx-assistant-root .na-input { font: 700 13.5px var(--f); color: #fff; text-overflow: ellipsis; }
+#nyx-assistant-root .na-input::placeholder { color: var(--dim); }
+/* envoyer : la fiole sur l'éther */
+#nyx-assistant-root .na-send { width: 34px; height: 34px; padding: 0; border-radius: 0; border: 2px solid #f6d9ff; box-shadow: 0 0 0 2px #060508; image-rendering: pixelated;
+  background: url("../../assets/dungeons/nyxie-fiole.png") center / 20px 20px no-repeat, linear-gradient(180deg, #f4b8f8, #de6cec 50%, #a63fd0); }
+#nyx-assistant-root .na-send:hover { transform: scale(1.12); filter: none; box-shadow: 0 0 0 2px #060508, 0 0 18px var(--ether); }
+#nyx-assistant-root .na-send svg { display: none; }
+
+/* ------------------------------------------------------------------ mouvements -- */
+@keyframes nxs-spin { to { transform: rotate(360deg); } }
+@keyframes nxs-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes nxs-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes nxs-talk { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 0 -5px; scale: .96 1.05; } }
+@keyframes nxs-happy { 0% { translate: 0 0; } 45% { translate: 0 -14px; scale: .92 1.1; } 100% { translate: 0 0; } }
+@keyframes nxs-dot { 0%, 100% { translate: 0 0; opacity: .4; } 50% { translate: 0 -6px; opacity: 1; } }
+
+/* ------------------------------------------------------------------ écrans bas ou étroits -- */
+@media (max-height: 700px) {
+  #nyx-assistant-root .na-head { padding-top: 8px; padding-bottom: 8px; }
+  #nyx-assistant-root .na-avatar { width: 72px; height: 68px; }
+  #nyx-assistant-root .na-avatar .na-skin-icon { width: 52px; height: 52px; }
+  #nyx-assistant-root .na-avatar::after { width: 50px; height: 12px; margin-left: -27px; }
+  #nyx-assistant-root .na-head::before { display: none; }
+}
+/* sous 780 px la barre du bas disparaît (shell.css) */
+@media (max-width: 780px) {
+  #nyx-assistant-root .na-panel, #nyx-assistant-root[data-page="home"] .na-panel { left: 8px; right: 8px; top: 88px; bottom: 8px; width: auto; max-width: none; }
+  #nyx-assistant-root .na-fab { right: 12px; bottom: 12px; width: 60px; height: 68px; }
+  #nyx-assistant-root .na-fab-core .na-skin-icon { width: 38px; height: 38px; }
+  #nyx-assistant-root .na-hint, #nyx-assistant-root[data-page="home"] .na-hint { right: 86px; bottom: 26px; max-width: 60vw; }
+}
+@media (max-width: 560px) {
+  #nyx-assistant-root .na-panel, #nyx-assistant-root[data-page="home"] .na-panel { top: 8px; }
+  #nyx-assistant-root .na-avatar { width: 76px; height: 72px; }
+  #nyx-assistant-root .na-avatar .na-skin-icon { width: 54px; height: 54px; }
+  #nyx-assistant-root .na-avatar::after { width: 52px; height: 12px; margin-left: -28px; }
+  #nyx-assistant-root .na-head::before { display: none; }
+  #nyx-assistant-root .na-title strong { font-size: 19px; }
+  #nyx-assistant-root .na-input { font-size: 16px; } /* évite le zoom automatique d'iOS */
+}

@@ -1,0 +1,229 @@
+/* Nouveau design : styles propres à la page « joueurs ». La base de la maquette (.heros, .roster, .pl, .hero-id, .swap,
+   .sl, .nvitals, .gear, .acts…) est dans base.css ; ici, ce que la page ajoute : la liste filtrable, l'inventaire entier,
+   les cartes sous les actions, les états (personne, joueur parti) et les petits écrans. Tout est limité à .n2j. */
+
+.n2j { --cell: 42px; grid-template-columns: minmax(270px, 336px) minmax(0, 1fr) minmax(310px, 372px); grid-template-rows: minmax(0, 1fr); gap: 22px; height: 100%; padding: 14px 28px 12px; }
+
+/* ------------------------------------------------------------------ la liste -- */
+.n2j .roster .search input { padding: 0; margin: 0; height: 100%; width: 100%; background: none; border: 0; border-radius: 0; box-shadow: none; font: 700 14px/1 var(--f); color: var(--text); }
+.n2j-worlds { display: flex; flex-wrap: wrap; gap: 6px; max-height: 94px; margin-bottom: 8px; overflow-y: auto; flex: none; }
+.n2j-worlds:empty { display: none; }
+.n2j .n2j-worlds button { height: 26px; max-width: 100%; padding: 2px 9px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 800 10px/1 var(--f); letter-spacing: .8px; text-transform: uppercase; color: var(--muted); background: rgba(0, 0, 0, .35); border: 2px solid #3a3740; cursor: pointer; transition: border-color .2s, background .2s; }
+.n2j .n2j-worlds button:hover { border-color: var(--orn); color: #fff; }
+.n2j .n2j-worlds button.on { color: #fff; border-color: var(--lilac); background: rgba(228, 142, 240, .16); box-shadow: 0 0 14px -4px var(--ether); }
+.n2j .roster .list { position: relative; overflow-x: hidden; }
+.n2j .roster .pl { grid-template-columns: auto minmax(0, 1fr) auto; }
+.n2j .roster .pl[hidden] { display: none; }
+.n2j .roster .pl .head { width: 32px; height: 32px; margin: 2px; border-radius: 0; }
+.n2j-who { min-width: 0; }
+.n2j .roster .pl b, .n2j .roster .pl small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.n2j .roster .pl b { line-height: 18px; margin: -1px 0; }
+.n2j .roster .pl small { margin-top: 4px; line-height: 13px; }
+.n2j-ping { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.n2j-ping em { font: 700 9.5px/1 var(--f); font-style: normal; color: var(--dim); }
+.n2j .ping { margin: 0; }
+.n2j .ping i { border-radius: 0; }
+.n2j .ping[data-q="1"] i:nth-child(1) { background: var(--red); }
+.n2j .ping[data-q="1"] + em { color: #ff8b7c; }
+.n2j-none { padding: 14px 10px; color: var(--dim); }
+.n2j-none[hidden] { display: none; }
+
+/* ------------------------------------------------------------------ au milieu : le héros -- */
+.n2j-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; min-height: 0; }
+.n2j .nslot.n2j-stage { order: 0; flex: 1; align-self: stretch; height: auto; min-height: 0; }
+.n2j .hero-id { max-width: 100%; gap: 9px; }
+.n2j .hero-id .title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0 4px 5px; margin-bottom: -5px; }
+.n2j .hero-id .title.long { font-size: 40px; }
+.n2j .hero-id .sub { text-shadow: 0 2px 6px #000; }
+.n2j .hero-id .sub.n2j-nick { color: var(--lilac); }
+.n2j-badges { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.n2j .role { flex-direction: row; gap: 0; }
+.n2j-noskin { font: 700 11px/1.3 var(--f); color: var(--dim); text-shadow: 0 2px 6px #000; }
+.n2j .swap { z-index: 2; }
+.n2j[data-alone] .swap { display: none; }
+/* sans 3D : le visage du joueur, en grand, à la place de l'estrade */
+.n2j-flat { display: none; }
+html.n2-flat .n2j-flat { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; background: radial-gradient(46% 38% at 50% 52%, rgba(126, 54, 166, .42), transparent 72%); }
+.n2j .n2j-bighead { display: block; width: 96px; height: 96px; border-radius: 0; image-rendering: pixelated; }
+.n2j-flat .n2j-bighead { width: 160px; height: 160px; margin-top: 40px; }
+.n2j-void { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 12px; pointer-events: none; }
+.n2j-void:empty { display: none; }
+.n2j .n2j-card { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(420px, 100%); padding: 30px 28px 26px; text-align: center; pointer-events: auto; cursor: default; }
+.n2j .n2j-card h2 { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font: 400 24px/1.25 var(--f-px); letter-spacing: 1px; text-transform: uppercase; color: #fff; text-shadow: var(--ink); }
+.n2j .n2j-card p { color: var(--muted); }
+.n2j .n2j-card .n2j-bighead { width: 64px; height: 64px; filter: grayscale(1) brightness(.7); }
+
+/* ------------------------------------------------------------------ l'inventaire -- */
+.n2j .n2j-inv { flex: none; flex-direction: column; align-items: stretch; gap: 6px; max-width: 100%; padding: 5px 8px 8px; }
+.n2j .n2j-invh { display: flex; align-items: center; gap: 9px; height: 22px; padding: 0 2px; background: none; border: 0; cursor: pointer; font: 800 10.5px/1 var(--f); letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.n2j-invh em { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-style: normal; letter-spacing: .5px; text-transform: none; color: var(--dim); }
+.n2j-invh .sp { flex: 1; }
+.n2j-invh kbd { min-width: 18px; padding: 3px 4px 2px; font: 800 9px/1 var(--f); color: #d9d3df; background: #1a161f; border: 2px solid #4a4750; }
+.n2j-invh i { width: 8px; height: 8px; margin: 0 3px; border: solid var(--lilac); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--spring); }
+.n2j-invh[aria-expanded="false"] i { transform: translateY(2px) rotate(225deg); }
+.n2j-invh:hover { color: #ffe08a; }
+.n2j-invh:hover kbd { border-color: var(--lilac); }
+.n2j-grid { display: grid; grid-template-columns: repeat(9, var(--cell)); gap: 5px; justify-content: center; }
+.n2j-hot { padding-top: 7px; border-top: 2px solid rgba(255, 255, 255, .1); }
+.n2j-inv.closed .n2j-main { display: none; }
+.n2j-inv.closed .n2j-hot { padding-top: 0; border-top: 0; }
+.n2j .sl { width: var(--cell); height: var(--cell); }
+.n2j .sl .mci { display: block; width: calc(var(--cell) - 14px); }
+.n2j .sl .abbr { overflow: hidden; font: 800 9px/1.1 var(--f); text-align: center; text-transform: uppercase; color: var(--muted); }
+.n2j .sl u { pointer-events: none; }
+.n2j .sl[data-tip]:hover { z-index: 4; }
+.n2j .wait .sl { animation: n2j-wait 1s ease-in-out infinite alternate; }
+@keyframes n2j-wait { from { opacity: .45; } to { opacity: .85; } }
+.n2j-fail { display: flex; flex-direction: column; align-items: center; gap: 12px; width: calc(var(--cell) * 9 + 40px); max-width: 100%; padding: 14px 8px 8px; text-align: center; color: #ffb9ae; }
+.n2j-inv.closed .n2j-fail { padding-top: 4px; }
+
+/* ------------------------------------------------------------------ à droite -- */
+/* la colonne défile : une marge intérieure laisse la place aux ombres des cadres */
+.n2j .n2j-side { overflow: hidden auto; gap: 14px; min-height: 0; padding: 3px 8px 0 5px; margin: -3px -8px 0 -5px; scrollbar-width: thin; scrollbar-color: #3a3740 transparent; }
+.n2j-side > * { flex: none; }
+.n2j .nvitals { padding-bottom: 12px; }
+.n2j .nvitals .h, .n2j .gear .h { margin-bottom: 12px; }
+.n2j .nvitals .bars { margin-bottom: 10px; }
+.n2j .nvitals .lvl { padding: 9px 0; }
+.n2j .nvitals .fact { padding: 7px 0; }
+.n2j .nvitals .fact > div:last-child { min-width: 0; flex: 1; }
+.n2j .nvitals .fact .v { overflow: hidden; text-overflow: ellipsis; line-height: 18px; margin-top: 3px; }
+.n2j .nvitals .fact .v.long { font-size: 12px; }
+.n2j-ic { position: relative; flex: none; width: 18px; height: 18px; background: center / contain no-repeat; image-rendering: pixelated; }
+.n2j .n2j-ic img { position: absolute; inset: 0; width: 18px; height: 18px; image-rendering: pixelated; }
+.n2j .n2j-xyz { width: 100%; justify-content: center; height: 24px; }
+.n2j .gear .sl { width: 46px; height: 46px; }
+.n2j .gear .sl .mci { width: 32px; }
+/* aux bords de la colonne, l'infobulle reste dans le cadre */
+.n2j .gear .sl:nth-child(-n+2)[data-tip]:hover::before { left: 0; transform: none; }
+.n2j .gear .sl:nth-last-child(-n+2)[data-tip]:hover::before { left: auto; right: 0; transform: none; }
+.n2j .acts { gap: 10px; }
+.n2j .acts .nbtn { min-width: 0; height: 62px; gap: 6px; line-height: 1.15; text-align: center; letter-spacing: .6px; }
+.n2j .nbtn[disabled] { opacity: .36; filter: grayscale(.7); cursor: not-allowed; transform: none; box-shadow: 0 0 0 2px #060508; }
+.n2j .nbtn[disabled] img { transform: none; }
+
+/* la marge du bas laisse la dernière carte passer au-dessus de Nyxie */
+.n2j .n2j-more { display: flex; flex-direction: column; gap: 14px; padding-bottom: 76px; }
+.n2j .n2j-more:empty { display: none; }
+.n2j-panel .h .n2j-src { order: 3; max-width: 46%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 3px 6px 2px; font: 800 9px/1 var(--f); letter-spacing: .8px; color: var(--muted); background: #17131c; border: 2px solid #37323d; }
+.n2j-big { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.n2j .n2j-big .mci { flex: none; width: 38px; }
+.n2j-big > div { min-width: 0; }
+.n2j-big b { display: block; min-width: 0; overflow-wrap: anywhere; font: 400 24px/1.2 var(--f-px); color: #fff; text-shadow: var(--ink); }
+.n2j-big small { display: block; margin-top: 3px; font: 700 11.5px/1.2 var(--f); color: var(--muted); }
+.n2j-foot { display: flex; gap: 10px; margin-top: 14px; }
+.n2j .n2j-foot .nbtn { flex: 1; min-width: 0; height: 38px; }
+.n2j-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.n2j-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; max-width: 100%; padding: 0 8px; font: 800 11px/1 var(--f); color: var(--muted); background: rgba(0, 0, 0, .35); border: 2px solid #3a3740; }
+.n2j-chip.on { color: #fff; border-color: rgba(241, 228, 247, .55); background: rgba(228, 142, 240, .16); }
+.n2j-chip > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px 0; }
+.n2j-chip em { font-style: normal; font-size: 10px; color: var(--gold); white-space: nowrap; }
+.n2j .n2j-chip button { width: 16px; height: 16px; margin-right: -4px; padding: 0; font: 800 14px/1 var(--f); color: var(--dim); background: none; border: 0; cursor: pointer; }
+.n2j .n2j-chip button:hover { color: #ff8b7c; }
+.n2j-list { display: flex; flex-direction: column; gap: 6px; }
+.n2j .n2j-home { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; text-align: left; background: rgba(0, 0, 0, .3); border: 2px solid #37323d; cursor: pointer; transition: border-color .2s, background .2s; }
+.n2j .n2j-home:not([disabled]):hover { border-color: var(--lilac); background: #221b2a; }
+.n2j .n2j-home[disabled] { cursor: default; opacity: .6; }
+.n2j .n2j-home .mci { width: 22px; }
+.n2j-home b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 800 12.5px/1.3 var(--f); color: #fff; }
+.n2j-home span:last-child { font: 600 11px/1 var(--f-mono); color: var(--lilac); }
+.n2j-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-bottom: -6px; }
+.n2j-nums > div { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.n2j-nums > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.n2j .n2j-nums .mci { flex: none; width: 24px; }
+.n2j-nums b { display: block; font: 400 16px/1.1 var(--f-px); color: #fff; text-shadow: 0 2px 0 #000; }
+.n2j-nums small { display: block; margin-top: 4px; font: 800 9.5px/1.2 var(--f); letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+.n2j-entry { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .07); font: 600 12.5px/1.45 var(--f); color: var(--muted); }
+.n2j-entry:first-of-type { border-top: 0; padding-top: 0; }
+.n2j-entry p b { color: #fff; }
+.n2j-entry small { display: block; margin-top: 2px; font-size: 11px; color: var(--dim); }
+.n2j-dim { color: var(--dim); font-size: 12.5px; }
+.n2j-soon { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px 12px; padding: 12px 14px; border: 2px dashed #37323d; background: rgba(12, 10, 16, .6); }
+.n2j-soon .hex { grid-row: span 2; filter: grayscale(.8) brightness(.75); }
+.n2j-soon b { display: block; font: 800 12.5px/1.3 var(--f); color: #fff; }
+.n2j-soon p { margin-top: 3px; font: 600 12px/1.45 var(--f); color: var(--dim); }
+.n2j-soon .chipx { grid-column: 2; justify-self: start; }
+
+/* « Suite plus bas » : collé au bas de la colonne tant qu'il reste quelque chose dessous */
+/* (sans l'arrivée en cascade : en gardant opacity: 1, son animation empêcherait le repère de s'effacer) */
+.n2j .n2j-cue { animation: none; position: sticky; bottom: 0; z-index: 3; display: flex; align-items: flex-end; justify-content: center; height: 40px; margin-top: -54px; padding: 0 0 4px; background: linear-gradient(0deg, rgba(11, 10, 13, .96) 30%, rgba(11, 10, 13, 0)); border: 0; cursor: pointer; transition: opacity .25s; }
+.n2j-cue span { display: flex; align-items: center; gap: 8px; font: 800 10px/1 var(--f); letter-spacing: 1.4px; text-transform: uppercase; color: var(--lilac); }
+.n2j-cue span::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid var(--lilac); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.n2j .n2j-cue.off { opacity: 0; pointer-events: none; }
+
+/* ------------------------------------------------------------------ personne, ou joueur parti -- */
+.n2j[data-nodata] .n2j-side, .n2j[data-nodata] .n2j-inv { display: none; }
+.n2j[data-nodata] .n2j-mid { grid-column: 2 / -1; }
+.n2j[data-state="empty"] .swap, .n2j[data-state="noright"] .swap { display: none; }
+.n2j[data-state="noright"] .search, .n2j[data-state="noright"] .n2j-worlds { display: none; }
+/* parti : ce qu'on savait de lui reste, grisé (par filter : l'animation d'arrivée tient opacity) ; les boutons sont
+   désactivés par la page */
+.n2j[data-state="gone"] .n2j-side > :not(.n2j-cue), .n2j[data-state="gone"] .n2j-inv > * { filter: grayscale(.85) opacity(.5); }
+
+/* ------------------------------------------------------------------ écrans bas -- */
+@media (max-height: 859px) {
+  .n2j { --cell: 36px; }
+  .n2j .n2j-inv { gap: 4px; }
+  .n2j .n2j-grid { gap: 4px; }
+  .n2j .n2j-hot { padding-top: 5px; }
+  .n2j .hero-id { gap: 7px; }
+  .n2j .hero-id .title, .n2j .hero-id .title.long { font-size: 40px; }
+}
+
+/* à partir de 1040 px de large, trois colonnes sur un écran bas : les cadres se serrent pour que les actions restent
+   visibles sans faire défiler */
+@media (max-height: 819px) and (min-width: 1040px) {
+  .n2j .n2j-side { gap: 10px; }
+  .n2j .nvitals { padding-top: 12px; padding-bottom: 10px; }
+  .n2j .gear { padding-top: 11px; padding-bottom: 11px; }
+  .n2j .nvitals .h, .n2j .gear .h { margin-bottom: 8px; }
+  .n2j .nvitals .bars { gap: 5px 12px; margin-bottom: 6px; }
+  .n2j .nvitals .lvl { padding: 5px 0; }
+  .n2j .nvitals .lvl .hex { --s: 36px; }
+  .n2j .nvitals .lvl .hex img { width: 20px; height: 20px; }
+  .n2j .nvitals .lvl .n { font-size: 24px; }
+  .n2j .nvitals .lvl .w .k { margin-bottom: 5px; }
+  .n2j .nvitals .fact { padding: 3px 0; }
+  .n2j .n2j-xyz { height: 20px; margin-top: 2px; }
+  .n2j .gear .sl { width: 38px; height: 38px; }
+  .n2j .gear .sl .mci { width: 28px; }
+  .n2j .acts { gap: 7px; }
+  .n2j .acts .nbtn { height: 48px; gap: 3px; padding-top: 2px; }
+  .n2j .acts .nbtn img { width: 20px; height: 20px; }
+}
+
+/* ------------------------------------------------------------------ écrans étroits -- */
+/* de 1040 à 1240 px : les trois colonnes tiennent encore, resserrées (base.css les empilerait dès 1240) */
+@media (max-width: 1240px) {
+  .n2j { --cell: 36px; grid-template-columns: 236px minmax(0, 1fr) 312px; gap: 14px; height: 100%; padding: 12px 16px 10px; }
+  .n2j .nslot.n2j-stage { order: 0; height: auto; }
+  .n2j .roster { flex: 1; }
+  .n2j .roster .list { max-height: none; }
+  .n2j .fr { padding-left: 14px; padding-right: 14px; }
+  .n2j .n2j-grid { gap: 4px; }
+  .n2j .gear .sl { width: 40px; height: 40px; }
+  .n2j .gear .sl .mci { width: 28px; }
+  .n2j .swap { width: 40px; height: 46px; margin-top: -23px; }
+  .n2j .swap.prev { left: 1%; }
+  .n2j .swap.next { right: 1%; }
+  .n2j .hero-id .title { font-size: 40px; white-space: nowrap; }
+  .n2j .hero-id .title.long { font-size: 32px; }
+  .n2j .acts { gap: 8px; }
+  .n2j .acts .nbtn { font-size: 9.5px; letter-spacing: .3px; }
+}
+/* en dessous : tout en colonne, le héros d'abord, puis sa fiche, puis la liste */
+@media (max-width: 1039px) {
+  .n2j { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
+  .n2j .n2j-mid, .n2j[data-nodata] .n2j-mid { grid-column: auto; order: -2; }
+  .n2j .nslot.n2j-stage { flex: none; height: 56vh; min-height: 380px; }
+  .n2j .n2j-side { order: -1; overflow: visible; }
+  .n2j .n2j-cue { display: none; }
+  .n2j .roster { flex: none; }
+  .n2j .roster .list { max-height: 360px; }
+}
+@media (max-width: 560px) {
+  .n2j { --cell: 30px; padding: 10px 10px; }
+  .n2j .n2j-grid { gap: 2px; }
+  .n2j .n2j-inv { padding-left: 4px; padding-right: 4px; }
+  .n2j .sl .mci { width: 22px; }
+}

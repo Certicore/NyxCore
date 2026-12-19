@@ -1,0 +1,123 @@
+/* NyxCore — accueil du thème Donjons, la Vitrine (dungeons-home.js) : mosaïque de photos, plaques, hexagones, police du jeu. */
+
+html[data-skin="dungeons"] .dg-name { --ink: #0d0a10; margin: 0; font: 400 44px/1 var(--f-pixel); letter-spacing: 2px; text-transform: uppercase; color: #fff;
+  text-shadow: 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink), 3px 3px 0 var(--ink), -3px -3px 0 var(--ink),
+    3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 0 7px 0 rgba(0, 0, 0, .45); }
+html[data-skin="dungeons"] .dg-name-md { font-size: 32px; }
+.dg-kicker { font: 800 12px var(--f-body); letter-spacing: 2.5px; text-transform: uppercase; color: var(--dg-gold); }
+
+@media (max-width: 760px) {
+  html[data-skin="dungeons"] .dg-name { font-size: 30px; }
+  html[data-skin="dungeons"] .dg-name-md { font-size: 24px; }
+}
+
+/* la mosaïque, tuiles carrées : filet gris, anneau noir, équerres (--dg-corners), photo en jeu
+   assombrie par le bas ; plaques pour les étiquettes et les chiffres ; titres en police du jeu. */
+html[data-skin="dungeons"][data-theme] .fs-content:has(.dv-home) { max-width: 1680px; }
+.dv-home { display: flex; flex-direction: column; gap: 22px; }
+.dv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+
+.dv-grid { display: grid; gap: 18px; grid-template-columns: 1.65fr 1fr 1fr 1fr; grid-template-rows: 1fr .5fr .5fr;
+  grid-template-areas: "hero players world world" "hero console settings log" "hero console settings access";
+  height: clamp(600px, calc(100vh - 330px), 780px); }
+
+.dv-tile { position: relative; overflow: hidden; isolation: isolate; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px;
+  color: #fff; text-decoration: none; background: #120e16; border: 2px solid #37323d;
+  box-shadow: 0 0 0 2px #0d0a10, 0 6px 0 2px rgba(0, 0, 0, .4); transition: border-color .25s, box-shadow .25s, transform .25s var(--dg-damp); }
+.dv-tile::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--dg-corners); opacity: .8; transition: opacity .25s; }
+.dv-photo { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; transition: transform .8s var(--dg-damp), filter .4s; filter: saturate(.95) brightness(.85); }
+.dv-photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10, 7, 12, .55), rgba(10, 7, 12, .1) 30%, rgba(10, 7, 12, .25) 55%, rgba(10, 7, 12, .92)); }
+.dv-tile:hover { border-color: var(--dg-lilac); transform: translateY(-3px);
+  box-shadow: 0 0 0 2px #0d0a10, 0 9px 0 2px rgba(0, 0, 0, .4), 0 0 30px -8px rgba(228, 142, 240, .55), inset 0 0 0 2px rgba(228, 142, 240, .25); }
+.dv-tile:hover::after { opacity: 1; }
+.dv-tile:hover .dv-photo { transform: scale(1.05); filter: saturate(1.1) brightness(.95); }
+
+.dv-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+.dv-tag { display: inline-flex; align-items: center; padding: 3px 8px 7px; font: 400 10px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; /* la police du jeu tombe de 2 px : le haut des lettres est à 4 px de sa ligne, le bas à 0 */
+  color: #e9e4ee; background: rgba(13, 10, 16, .82); border: 2px solid #4a4750; }
+.dv-live { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 7px; font: 400 10px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase;
+  color: #0b2a0e; background: linear-gradient(180deg, #5fd965, #3aa841); box-shadow: 0 0 0 2px #0d2410; }
+.dv-live i { width: 6px; height: 6px; background: #0b2a0e; animation: dv-blink 1.4s steps(2) infinite; }
+@keyframes dv-blink { 50% { opacity: .25; } }
+.dv-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; position: relative; }
+
+.dv-title { display: flex; align-items: center; gap: 12px; margin-top: auto; position: relative; }
+.dv-title h3 { flex: 1; min-width: 0; margin: 0; font: 400 26px/1 var(--f-pixel); letter-spacing: 1px; text-transform: uppercase; text-shadow: var(--dg-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 4px; }
+.dv-hx { position: relative; display: grid; place-items: center; width: 44px; height: 50px; flex: none; background: #e9e4ee;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.dv-hx::before { content: ""; position: absolute; inset: 3px; clip-path: inherit; background: radial-gradient(circle at 50% 38%, #3b2148, #150f19 72%); }
+.dv-hx img { position: relative; width: 24px; height: 24px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
+.dv-go { position: relative; width: 34px; height: 34px; flex: none; background: rgba(13, 10, 16, .82); border: 2px solid var(--dg-gold); box-shadow: 0 0 0 2px #0d0a10;
+  transition: background .2s, transform .25s var(--dg-spring); }
+/* chevron en pixels */
+.dv-go::before { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 1px; background: var(--dg-gold);
+  box-shadow: -4px -4px 0 var(--dg-gold), -4px 4px 0 var(--dg-gold), -8px -8px 0 var(--dg-gold), -8px 8px 0 var(--dg-gold); }
+.dv-tile:hover .dv-go { background: var(--dg-gold); transform: translateX(3px); }
+.dv-tile:hover .dv-go::before { background: #2a1a05; box-shadow: -4px -4px 0 #2a1a05, -4px 4px 0 #2a1a05, -8px -8px 0 #2a1a05, -8px 8px 0 #2a1a05; }
+.dv-open { display: inline-flex; align-items: center; height: 40px; padding: 0 18px 4px; flex: none; text-decoration: none; color: #0b2a0e;
+  font: 400 14px/1 var(--f-pixel); letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+  background: linear-gradient(180deg, #5fd965, #3aa841); border: 2px solid #d6ffd8; box-shadow: 0 0 0 2px #0d2410, 0 4px 0 2px rgba(0, 0, 0, .4); transition: box-shadow .2s; }
+.dv-tile:hover .dv-open, a.dv-open:hover { box-shadow: 0 0 0 2px #0d2410, 0 4px 0 2px rgba(0, 0, 0, .4), 0 0 18px rgba(84, 211, 92, .6); }
+
+/* héros : le TPS en grand, plaques, courbe */
+.dv-hero .dv-title h3 { font-size: 34px; }
+.dv-hero-body { justify-content: flex-end; gap: 16px; padding-bottom: 6px; }
+.dv-tps { display: flex; align-items: baseline; gap: 12px; }
+.dv-tps strong { font: 400 104px/.9 var(--f-pixel); letter-spacing: 2px; text-shadow: 4px 4px 0 #120d16, -2px -2px 0 #120d16, 2px -2px 0 #120d16, -2px 2px 0 #120d16, 0 10px 0 rgba(0, 0, 0, .45); }
+.dv-tps span { font: 400 22px/1 var(--f-pixel); color: var(--dg-green); text-shadow: var(--dg-ink); }
+.dv-plates { display: flex; flex-wrap: wrap; gap: 10px; }
+.dv-plate { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 7px 12px 7px 8px;
+  background: rgba(13, 10, 16, .82); border: 2px solid #4a4750; box-shadow: 0 0 0 2px rgba(0, 0, 0, .5); }
+.dv-plate img { grid-row: span 2; width: 22px; height: 22px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .5)); }
+.dv-plate b { font: 400 16px/1 var(--f-pixel); text-shadow: 0 2px 0 #000; }
+.dv-plate small { margin-top: 3px; font: 400 8px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; color: #9b93a3; }
+.dv-chart { width: 100%; height: 56px; }
+
+/* joueurs : têtes cerclées de blanc */
+.dv-heads { display: grid; grid-template-columns: repeat(4, 40px); gap: 10px; }
+html[data-skin="dungeons"] .dv-heads .head { width: 40px; height: 40px; border: 2px solid #e9e4ee; box-shadow: 0 0 0 2px #0d0a10, 0 4px 0 2px rgba(0, 0, 0, .4); }
+
+/* console : dernière ligne dans une plaque noire */
+.dv-log { padding: 9px 12px; font-size: 11.5px; color: #e9e4ee; background: rgba(5, 4, 7, .88); border: 2px solid #2f2a35; box-shadow: inset 3px 0 0 var(--dg-ether);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* petites tuiles (journal, accès) */
+.dv-tile[style*="grid-area:log"], .dv-tile[style*="grid-area:access"] { padding: 12px 16px; }
+.dv-tile[style*="grid-area:log"] :is(.dv-top, .dv-body), .dv-tile[style*="grid-area:access"] :is(.dv-top, .dv-body) { display: none; }
+.dv-tile[style*="grid-area:log"] h3, .dv-tile[style*="grid-area:access"] h3 { font-size: 20px; }
+
+/* modules */
+.dv-mods { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px 24px;
+  background: var(--dg-corners), linear-gradient(90deg, rgba(228, 142, 240, .08), transparent 40%), #100c13; border: 2px solid #37323d; box-shadow: 0 0 0 2px #0d0a10, 0 6px 0 2px rgba(0, 0, 0, .4); }
+.dv-mods-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.dv-mods-text h2 { margin: 0; }
+.dv-mods-text p { margin: 0; color: var(--muted); font-size: 13px; }
+.dv-mod-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px; }
+.dv-mod { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 10px 14px; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, #1c1621, #120e16); border: 2px solid #37323d; box-shadow: 0 0 0 2px #0d0a10, 0 5px 0 2px rgba(0, 0, 0, .4);
+  transition: border-color .2s, transform .25s var(--dg-damp), box-shadow .2s; }
+.dv-mod b { font: 400 12px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; text-shadow: 0 2px 0 #000; }
+.dv-mod.installed { border-color: var(--dg-gold); box-shadow: 0 0 0 2px #0d0a10, 0 5px 0 2px rgba(0, 0, 0, .4), 0 0 22px -6px rgba(245, 199, 75, .6); }
+.dv-mod.installed .dv-hx { background: var(--dg-gold); }
+.dv-mod:hover { transform: translateY(-4px); border-color: var(--dg-lilac); }
+.dv-mod.soon .dv-hx img { filter: grayscale(1) brightness(.6); }
+.dv-mod.soon b { color: #8a8390; }
+.dv-lock { position: absolute; top: 8px; right: 8px; width: 16px; height: 16px; image-rendering: pixelated; opacity: .8; }
+
+@media (max-width: 1280px) {
+  .dv-grid { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 210px;
+    grid-template-areas: "hero hero" "hero hero" "players world" "console settings" "log access"; }
+  .dv-mods { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .dv-head { flex-direction: column; align-items: flex-start; }
+  .dv-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 190px; grid-template-areas: "hero" "hero" "players" "world" "console" "settings" "log" "access"; }
+  .dv-tps strong { font-size: 72px; }
+  .dv-title h3 { font-size: 22px; }
+  .dv-hero .dv-title h3 { font-size: 20px; }
+  .dv-heads { grid-template-columns: repeat(8, 28px); gap: 6px; }
+  html[data-skin="dungeons"] .dv-heads .head { width: 28px; height: 28px; }
+  .dv-open { padding: 0 12px 4px; font-size: 12px; }
+}

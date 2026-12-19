@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+panel/vendor/** linguist-vendored

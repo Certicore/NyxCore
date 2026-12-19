@@ -1,0 +1,59 @@
+/* Nouveau design : raccords avec le panneau d'origine (v2/main.js). Les styles de la maquette sont dans base.css,
+   pages.css et accueil.css. */
+html[data-design="v2"] body, html[data-design="v2"] body.fs { background: #0b0a0d; }
+html[data-design="v2"] .fs-bg { display: none; }
+html[data-design="v2"] .fs-page { position: static; background: none; isolation: auto; }
+html[data-design="v2"] .fs-page::before, html[data-design="v2"] .fs-page::after { content: none; }
+.sky { pointer-events: none; }
+/* pages pleines : tout tient dans l'écran, chaque colonne défile */
+html.n2-full body { min-height: 0; }
+html.n2-full .fs-content { position: static; padding: 0; margin: 0; max-width: none; min-height: 0; animation: none; }
+html.n2-full .n2-page { position: fixed; inset: 84px 0 44px 0; z-index: 3; overflow: auto; color: var(--text); font: 600 14px/1.45 var(--f); user-select: none; }
+html.n2-full body.immersive .n2-page { inset: 0; }
+html.n2-full .n2-page :is(input, textarea, .lines, .selectable) { user-select: text; }
+html.n2-full body.immersive .hints, #n2-hints[hidden] { display: none; }
+/* pages gardées de l'ancien panneau (intégrations, modules, régions) : sous la nouvelle barre, au-dessus du ciel */
+html[data-design="v2"]:not(.n2-full) .fs-content { position: relative; z-index: 3; padding-top: 104px; padding-bottom: 76px; }
+html[data-design="v2"] #n2-stage { position: fixed; inset: 0; z-index: 1; width: 100vw; height: 100vh; pointer-events: none; }
+html[data-design="v2"]:not(.n2-full) #n2-stage { display: none; }
+#n2-curtain { position: fixed; inset: 0; z-index: 400; pointer-events: none; width: 100vw; height: 100vh; }
+/* sans 3D (textures absentes, pas de WebGL) : les emplacements des scènes se referment */
+html.n2-flat .vt-sc { background: radial-gradient(60% 55% at 50% 45%, rgba(126, 54, 166, .35), transparent 70%); }
+/* l'ancien thème utilise .px pour un bloc de la fiche joueur (lux.css) : une image au pixel du nouveau design y échappe */
+:where(.n2-scope) img.px, :where(.n2-scope) canvas.px { display: inline-block; flex-direction: row; gap: 0; padding: 0; }
+/* accueil : un nom de serveur long (la première ligne du MOTD par défaut) s'arrête avant les plaques Journal et Accès */
+.full-top { right: 340px; } .full-top .hello { flex-wrap: nowrap; min-width: 0; }
+.full-top .hello > div:first-child { min-width: 0; flex: 0 1 auto; }
+.full-top .hello .title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 4px; }
+.full-top .hello .sub { flex: 0 0 auto; flex-wrap: nowrap; }
+@media (max-width: 1240px) { .full-top { right: 16px; } .full-top .hello { flex-wrap: wrap; } }
+/* menu du profil */
+.n2-me-wrap { position: relative; }
+.n2-me-wrap .menu { position: absolute; top: calc(100% + 12px); right: 0; left: auto; bottom: auto; width: 250px; z-index: 60; }
+.n2-me-wrap .menu button img, .n2-me-wrap .menu a img { pointer-events: none; }
+.n2-me-wrap .menu .lang { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.plate.nme .head, .plate.nme .ib { width: 30px; height: 30px; flex: none; border: 2px solid #e9e4ee; box-shadow: 0 0 0 2px #0d0a10; }
+.plate.nme b { font: 400 16px/1 var(--f-px); text-transform: uppercase; }
+/* Nyxie, la barre de connexion perdue et le message flottant passent au-dessus de la barre du bas */
+html[data-design="v2"] .na-fab { bottom: 54px; }
+html[data-design="v2"] .toast { z-index: 300; bottom: 62px; }
+/* portables (1280, 1366) : la barre se resserre pour que le profil reste entier */
+@media (max-width: 1500px) {
+  .ntop { gap: 12px; padding: 0 14px; } .ntop .tab { min-width: 0; padding: 2px 6px 0; letter-spacing: .6px; } .ntop .top-r { gap: 8px; }
+  .ntop .nbrand { font-size: 16px; gap: 8px; } .ntop .nbrand img { width: 36px; height: 36px; } .ntop .plate { padding-right: 10px; }
+}
+@media (max-width: 1340px) { .ntop .nbrand span, .ntop .pl-p > span:not(.hex) { display: none; } .ntop .tab { font-size: 9.5px; letter-spacing: .3px; } }
+/* accueil sur portable : la grande tuile garde ses chiffres entiers et les titres ne sont plus coupés */
+@media (min-width: 1241px) and (max-width: 1500px) {
+  .vit { padding-left: 16px; padding-right: 16px; } .vit-g { gap: 12px; grid-template-columns: 1.36fr 1fr 1fr 1fr; }
+  .vt { padding: 12px 10px; } .vt-t { gap: 7px; } .vt-t h3 { font-size: 16px; } .vt.hero .vt-t h3 { font-size: 24px; }
+  .vt-tps { gap: 8px; } .vt-tps b { font-size: 64px; letter-spacing: 1px; } .vt-tps span { font-size: 16px; }
+  .vt .nbtn.go { padding: 2px 12px 4px; } .vt-pls { gap: 6px; } .vt-pl { padding: 6px 8px 5px 6px; gap: 0 7px; }
+}
+@media (max-width: 1100px) { .ntop .tab { min-width: 0; } .ntop .tab span { display: none; } .ntop .nbrand span { display: none; } .ntop { gap: 10px; padding: 0 12px; } }
+@media (max-width: 780px) {
+  .ntop .tabs { overflow-x: auto; justify-content: flex-start; } .ntop .tps-p, .ntop .pl-p, .ntop .plate.nme div { display: none; }
+  html.n2-full body { overflow: auto; height: auto; } html.n2-full .n2-page { position: static; padding-top: 92px; } .hints { display: none; }
+}
+/* accueil : les objets du jeu des intégrations sans logo, à la taille des logos (itemIcon rend .mci ou un cube) */
+.vt-ic.lg > .mci, .vt-ic.lg > [class*="cube"] { display: inline-block; flex: none; width: 28px; height: 28px; background-size: contain; background-repeat: no-repeat; image-rendering: pixelated; }

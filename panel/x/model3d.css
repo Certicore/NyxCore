@@ -1,0 +1,28 @@
+/* NyxCore — visionneuse 3D des modèles (x/model3d.js) : scène de présentation façon écran de héros de Dungeons. */
+
+.x-m3 { --m3-h: 380px; position: relative; height: var(--m3-h); overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(45% 40% at 50% 72%, rgba(249, 115, 22, .16), transparent 70%),
+    radial-gradient(70% 60% at 50% 40%, rgba(228, 142, 240, .12), transparent 70%),
+    linear-gradient(180deg, #110d16, #08070b); }
+.x-m3::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(4, 3, 6, .7) 100%); }
+.m3-stage { position: absolute; inset: 0; z-index: 1; }
+.m3-stage canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
+.m3-stage canvas:active { cursor: grabbing; }
+.m3-ui { position: absolute; right: 12px; top: 12px; z-index: 6; display: flex; flex-direction: column; gap: 6px; }
+.m3-ui .vx-b.on { border-color: var(--dg-gold); color: var(--dg-gold); }
+.x-m3.ready .vx-wait { opacity: 0; pointer-events: none; }
+.x-m3.m3-none .vx-wait i { display: none; }
+/* animations : pastilles en bas de la scène */
+.m3-anims { position: absolute; left: 12px; right: 56px; bottom: 12px; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px; }
+.m3-a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px 5px; cursor: pointer; font: 400 11px/1 var(--f-pixel); letter-spacing: .4px; color: rgba(243, 240, 234, .75);
+  background: rgba(13, 10, 16, .85); border: 2px solid #37323d; box-shadow: 0 0 0 2px #0a080c; transition: color .2s, border-color .2s, transform .25s var(--dg-spring); }
+.m3-a em { font: 700 10px var(--f-body); color: var(--dim); }
+.m3-a:hover { color: #fff; border-color: #6b6772; transform: translateY(-2px); }
+.m3-a.on { color: #120d16; background: #f1e4f7; border-color: #fff; text-shadow: none; }
+.m3-a.on em { color: #4a3f55; }
+/* pastilles d'animation de la fiche : jouables dans la scène */
+[data-m3-play] { cursor: pointer; }
+[data-m3-play]:hover { border-color: var(--dg-lilac) !important; }
+@media (max-width: 640px) { .x-m3 { --m3-h: 300px; } }

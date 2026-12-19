@@ -1,0 +1,43 @@
+/* Nouveau design : styles propres à la page « integrations » (la grille, les fiches et le portail sont dans pages.css). */
+.n2-integrations .it-count { margin-top: 10px; font: 800 10.5px/1.4 var(--f); letter-spacing: 1.1px; text-transform: uppercase; color: var(--gold); }
+.n2-integrations .it-slot .cap { max-width: 100%; white-space: nowrap; }
+.n2-integrations .it-hero { margin: 4px 2px 14px; }
+.n2-integrations .it-none { padding: 14px 4px; }
+.n2-integrations .isec[hidden], .n2-integrations .it-none[hidden] { display: none; }
+.n2-integrations .tiles { margin-bottom: 6px; }
+.n2-integrations .itile { color: var(--text); font: inherit; align-content: start; }
+.n2-integrations .itile .s { gap: 10px; align-self: end; }
+.n2-integrations .itile:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+.n2-integrations .lg > em { font: 400 16px/1 var(--f-px); font-style: normal; text-transform: uppercase; color: var(--lilac); }
+.n2-integrations .icard .lg img.it-px { width: 40px; height: 40px; image-rendering: pixelated; }
+.n2-integrations .itile .lg img.it-px { width: 32px; height: 32px; image-rendering: pixelated; }
+
+/* les grandes fiches : ce que la page fait, à la place des chiffres de la maquette */
+.n2-integrations .it-feats { list-style: none; padding: 10px 12px; display: grid; gap: 7px; align-content: start; flex: 1; background: rgba(0, 0, 0, .35); border: 2px solid #2c2930; }
+.n2-integrations .it-feats li { display: flex; gap: 9px; align-items: baseline; font: 600 12px/1.35 var(--f); color: var(--muted); }
+.n2-integrations .it-feats li::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--ether); transform: rotate(45deg) translateY(-1px); }
+.n2-integrations .it-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
+.n2-integrations .it-foot .it-go { flex: 1; min-width: 0; text-align: center; }
+.n2-integrations .it-foot small { flex: 1; min-width: 160px; font: 600 11.5px/1.35 var(--f); color: var(--dim); }
+.n2-integrations .icard.it-off .ihead small { color: var(--gold); }
+.n2-integrations .icard.it-off .okd { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+/* l'Atelier : une bannière, avec un bouton par plugin d'objets quand il y en a plusieurs */
+.n2-integrations a.atelier { color: var(--text); text-decoration: none; }
+.n2-integrations .atelier { padding: 12px 14px; }
+.n2-integrations .atelier b { font-size: 16px; line-height: 1.25; }
+.n2-integrations .atelier small { margin-top: 5px; font-size: 11.5px; line-height: 1.35; }
+.n2-integrations .atelier.it-atl { grid-template-columns: auto 1fr; row-gap: 10px; cursor: default; }
+.n2-integrations .it-atl-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.n2-integrations .it-atl-go .nbtn { flex: 1; min-width: 0; height: 34px; gap: 7px; padding-left: 8px; padding-right: 8px; font-size: 11px; text-transform: none; letter-spacing: .3px; }
+.n2-integrations .it-atl-go .nbtn img { width: 18px; height: 18px; object-fit: contain; image-rendering: auto; }
+@media (max-height: 820px) { .n2-integrations .atelier small { display: none; } .n2-integrations .pg .nslot { min-height: 150px; } }
+
+/* la fenêtre de détail (celle d'origine, ajoutée à <body>) */
+.it-modal .it-mlogo { width: 48px; height: 48px; flex: none; object-fit: contain; }
+.it-modal .it-mstate { margin: 4px 0 10px; }
+.it-modal .it-mlist { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 6px; line-height: 1.4; }
+.it-modal .it-mfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+@media (max-width: 1240px) { .n2-integrations .pg .it-slot { height: 44vh; } }
+@media (max-width: 720px) { .n2-integrations .icards, .n2-integrations .tiles { grid-template-columns: minmax(0, 1fr); } }

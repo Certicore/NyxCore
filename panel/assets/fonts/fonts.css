@@ -1,0 +1,14 @@
+/* Polices du panneau, embarquées dans le jar (plus aucun appel à Google Fonts).
+   Manrope, Pixelify Sans, Silkscreen : SIL Open Font License 1.1 (OFL-*.txt). Sous-ensemble latin (français, espagnol et allemand compris : ñ ß ü ¿ ¡ vérifiés le 2026-11-02). */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400; font-display: swap; src: url('manrope.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 500; font-display: swap; src: url('manrope.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 600; font-display: swap; src: url('manrope.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; font-display: swap; src: url('manrope.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 800; font-display: swap; src: url('manrope.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('pixelify-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('pixelify-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('pixelify-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: swap; src: url('silkscreen.woff2') format('woff2'); }
+/* Thème Donjons : « Minecraft 1.1 » de Pwnage_Block (CC BY-SA 3.0, LICENSE-minecraft-1.1.txt), la police du HUD d'Aetherfall.
+   Grille de 8 px : nette en 16, 24, 32 px. */
+@font-face { font-family: 'Minecraft'; font-style: normal; font-weight: 400; font-display: swap; src: url('minecraft.woff?v=2') format('woff'); }

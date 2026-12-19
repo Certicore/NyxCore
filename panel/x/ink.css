@@ -1,0 +1,34 @@
+/* NyxCore — palette de couleurs des champs de texte (x/ink.js) : les 16 couleurs du jeu en cases carrées, couleur libre,
+   dégradés, styles. DA Donjons : cases à filet sombre, rien d'arrondi. */
+
+.x-ink { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px; background: #0d0a10; border: 2px solid #2b2730; border-bottom: 0; }
+.x-ink + .input, .x-ink + textarea.input { border-top-left-radius: 0; border-top-right-radius: 0; }
+.x-ink-sw { display: grid; grid-template-columns: repeat(16, 18px); gap: 3px; }
+.x-ink-sw button { width: 18px; height: 18px; padding: 0; cursor: pointer; background: var(--k); border: 2px solid #0a080c;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3), inset 0 2px 0 rgba(255, 255, 255, .25); transition: transform .2s var(--dg-spring); }
+.x-ink-sw button:hover { transform: translateY(-2px) scale(1.12); outline: 2px solid #fff; outline-offset: 0; z-index: 1; }
+.x-ink-sep { width: 2px; height: 22px; background: #2b2730; }
+.x-ink-b { position: relative; width: 26px; height: 26px; display: inline-grid; place-items: center; padding: 0; cursor: pointer; font: 800 12px var(--f-body); color: var(--text);
+  background: #1a151e; border: 2px solid #37323d; transition: border-color .2s, transform .2s var(--dg-spring); }
+.x-ink-b:hover, .x-ink-b.on { border-color: var(--dg-lilac); transform: translateY(-1px); }
+.x-ink-b.st-u { text-decoration: underline; } .x-ink-b.st-s { text-decoration: line-through; } .x-ink-b.st-k { font-family: var(--f-pixel); }
+/* couleur libre : la case montre un arc des teintes ; le vrai sélecteur du navigateur s'ouvre au clic */
+.x-ink-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; padding: 0; border: 0; }
+.x-ink-pick i, .x-ink-grad i { width: 14px; height: 14px; display: block; pointer-events: none; }
+.x-ink-pick i { background: conic-gradient(#ff5555, #ffff55, #55ff55, #55ffff, #5555ff, #ff55ff, #ff5555); }
+.x-ink-grad i { background: linear-gradient(90deg, #e48ef0, #06b6d4); }
+.x-ink-tip { margin-left: auto; color: var(--dim); font-size: 11px; }
+
+/* dégradés : une deuxième ligne de la barre (jamais par-dessus le champ) */
+.x-ink-pop { order: 10; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; margin-top: 2px;
+  background: #141018; border: 2px solid var(--dg-lilac); box-shadow: 0 0 0 2px #0a080c; }
+.x-ink-pop[hidden] { display: none; }
+.x-ink-pre { display: flex; flex-wrap: wrap; gap: 5px; }
+.x-ink-pre button { width: 44px; height: 18px; padding: 0; cursor: pointer; background: linear-gradient(90deg, var(--a), var(--b)); border: 2px solid #0a080c; transition: transform .2s var(--dg-spring); }
+.x-ink-pre button:hover { transform: translateY(-2px); outline: 2px solid #fff; }
+.x-ink-mix { --a: #e48ef0; --b: #06b6d4; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.x-ink-mix input[type="color"] { width: 30px; height: 26px; padding: 0; cursor: pointer; background: none; border: 2px solid #37323d; }
+.x-ink-strip { width: 60px; height: 10px; background: linear-gradient(90deg, var(--a), var(--b)); border: 2px solid #0a080c; }
+.x-ink-mix .btn { padding: 5px 10px !important; font-size: 11px !important; }
+
+@media (max-width: 640px) { .x-ink-sw { grid-template-columns: repeat(8, 18px); } .x-ink-tip { display: none; } }

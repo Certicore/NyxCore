@@ -1,0 +1,106 @@
+/* NyxCore — l'accès au panneau (access.js) : liste de l'équipe, fiche (onglets, mot de passe), écran de connexion.
+   Commun aux deux designs : seulement des variables qu'ils ont tous les deux (--f-pixel, --f-body, --dg-*). */
+
+/* ------------------------------------------------------------------ la liste -- */
+.acc-list { display: flex; flex-direction: column; gap: 6px; }
+.acc-row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 13px; width: 100%; padding: 9px 12px 9px 10px; cursor: pointer; text-align: left; color: #f3f0ea;
+  background: rgba(255, 255, 255, .03); border: 2px solid #2c2930; transition: border-color .2s, background .2s; }
+.acc-row:hover { border-color: #f1e4f7; }
+.acc-row.on { border-color: #e48ef0; background: linear-gradient(90deg, rgba(228, 142, 240, .2), rgba(228, 142, 240, .05)); box-shadow: 0 0 22px -8px #e48ef0; }
+.acc-hd { width: 34px; height: 34px; flex: none; }
+.acc-row .acc-hd { margin-left: 2px; }
+.acc-ic { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #3b2c48, #15111b 75%); box-shadow: 0 0 0 2px #4a4750, 0 0 0 4px #0b0a0d; }
+.acc-ic .mci { width: 24px; height: 24px; }
+.acc-row > span:nth-child(2) { min-width: 0; }
+.acc-row b { display: block; font: 400 16px/1.15 var(--f-pixel); text-shadow: 0 2px 0 #000; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-row small { display: block; margin-top: 4px; font: 700 11.5px/1.25 var(--f-body); color: #8a847c; }
+.acc-row em { font-style: normal; }
+.acc-row em.cut { color: #f5c74b; }
+.acc-row em.ok { color: #9cf29d; }
+.acc-key .mci { display: block; width: 20px; height: 20px; }
+.acc-dot { width: 8px; height: 8px; transform: rotate(45deg); background: #54d35c; box-shadow: 0 0 8px #54d35c; }
+.acc-common { margin-bottom: 8px; }
+.acc-common b { white-space: normal; }
+.acc-none { color: #8a847c; }
+
+/* ------------------------------------------------------------------ la fiche -- */
+.acc-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.acc-big { width: 58px; height: 58px; flex: none; margin: 4px; }
+.acc-big.acc-ic .mci { width: 38px; height: 38px; }
+.acc-head h2 { font: 400 32px/1.1 var(--f-pixel); text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 #120d16, 0 4px 0 rgba(0, 0, 0, .55); overflow: hidden; text-overflow: ellipsis; }
+.acc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.acc-tag { display: inline-flex; align-items: center; height: 22px; padding: 1px 8px 0; font: 800 10px/1 var(--f-body); letter-spacing: .9px; text-transform: uppercase; color: #bdb7ad; background: #17131c; border: 2px solid #37323d; }
+.acc-tag.gold { color: #2a1a05; background: #f5c74b; border-color: #f5c74b; }
+.acc-tag.ok { color: #c9ffcb; border-color: #2f7a35; background: rgba(84, 211, 92, .14); }
+.acc-tag.ether { color: #fff; border-color: rgba(228, 142, 240, .6); background: rgba(228, 142, 240, .18); }
+.acc-tag.bad { color: #ffd6d0; border-color: #a33a2e; background: rgba(160, 40, 30, .25); }
+.acc-text { margin-top: 14px; font: 600 13.5px/1.55 var(--f-body); color: #bdb7ad; }
+.acc-sec { margin-top: 18px; }
+.acc-sec h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 800 11px/1 var(--f-body); letter-spacing: 1.6px; text-transform: uppercase; color: #f5c74b; }
+.acc-sec h4::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(241, 228, 247, .35), rgba(241, 228, 247, 0)); }
+.acc-hint { margin-top: 10px; font: 600 12px/1.45 var(--f-body); color: #8a847c; }
+
+/* les onglets : une case par page, avec son objet de la barre, allumée ou éteinte */
+.acc-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); grid-auto-flow: dense; gap: 10px; }
+.acc-tab { position: relative; }
+.acc-tab-b { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 13px; width: 100%; min-height: 70px; padding: 10px 14px 10px 12px; cursor: pointer; text-align: left; color: #f3f0ea;
+  background: linear-gradient(180deg, #1c1721, #120e16); border: 2px solid #3a3740; box-shadow: 0 0 0 2px #0a080c; transition: border-color .2s, background .25s; }
+.acc-tab.on .acc-tab-b, .acc-tab.part .acc-tab-b { border-color: #4c7a50; background: linear-gradient(180deg, rgba(84, 211, 92, .13), rgba(84, 211, 92, .03)), #141117; }
+.acc-tab.part .acc-tab-b { border-color: #8a7434; background: linear-gradient(180deg, rgba(245, 199, 75, .12), rgba(245, 199, 75, .03)), #141117; }
+.acc-tab:not(.still) .acc-tab-b:hover { border-color: #fff; }
+.acc-tab.still .acc-tab-b { cursor: default; }
+.acc-tab-ic { width: 40px; height: 40px; display: grid; place-items: center; }
+.acc-tab-ic .mci { width: 36px; height: 36px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .5)); transition: filter .25s; }
+.acc-tab.off .acc-tab-ic .mci, .acc-tab.lock .acc-tab-ic .mci { filter: grayscale(1) brightness(.5); }
+.acc-tab-n b { display: block; font: 400 16px/1.15 var(--f-pixel); text-transform: uppercase; text-shadow: 0 2px 0 #000; overflow: hidden; text-overflow: ellipsis; }
+.acc-tab-n small { display: block; margin-top: 4px; font: 700 11.5px/1.2 var(--f-body); color: #9cf29d; }
+.acc-tab.part .acc-tab-n small { color: #f5c74b; }
+.acc-tab.off .acc-tab-n small, .acc-tab.lock .acc-tab-n small { color: #8a847c; }
+.acc-tab.off .acc-tab-n b, .acc-tab.lock .acc-tab-n b { color: #8d8993; }
+.acc-tab.lock .acc-sw { opacity: .35; }
+.acc-more { position: absolute; right: 74px; top: 50%; translate: 0 -50%; padding: 6px 8px 5px; font: 800 10px/1 var(--f-body); letter-spacing: .5px; color: #f1e4f7; background: rgba(0, 0, 0, .4); border: 1px solid #4a4750; cursor: pointer; }
+.acc-more:hover, .acc-tab.open .acc-more { color: #fff; border-color: #f1e4f7; background: #2a2230; }
+.acc-sw { position: relative; display: block; width: 46px; height: 24px; flex: none; background: #1c1b20; border: 2px solid #3a3740; transition: background .2s, border-color .2s; }
+.acc-sw i { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: #bdb7ad; box-shadow: inset 0 -3px 0 #6b6772; transition: transform .3s cubic-bezier(.2, 1.5, .35, 1), background .2s; }
+.acc-sw.on { background: #1d6a27; border-color: #54d35c; }
+.acc-sw.on i { transform: translateX(22px); background: #d6ffd8; box-shadow: inset 0 -3px 0 #62d86a, 0 0 10px rgba(84, 211, 92, .7); }
+.acc-detail { grid-column: 1 / -1; padding: 12px 14px 14px; background: rgba(0, 0, 0, .35); border: 2px solid #2c2930; }
+.acc-detail h5 { margin: 0 0 10px; text-transform: uppercase; font: 400 16px/1 var(--f-pixel); color: #fff; }
+.acc-detail > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.acc-chip { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 1px 10px 0; font: 700 12px/1 var(--f-body); color: #8a847c; background: rgba(255, 255, 255, .02); border: 2px solid #35313c; cursor: pointer; transition: border-color .2s; }
+.acc-chip::before { content: ""; width: 6px; height: 6px; background: #4a4750; transform: rotate(45deg); }
+.acc-chip.on { color: #dff7e0; background: rgba(84, 211, 92, .1); border-color: rgba(84, 211, 92, .45); }
+.acc-chip.on::before { background: #54d35c; }
+.acc-chip:hover { border-color: #fff; }
+
+/* le mot de passe */
+.acc-pwr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 14px; background: rgba(0, 0, 0, .35); border: 2px solid #2c2930; }
+.acc-pwr > .mci { width: 34px; height: 34px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); }
+.acc-pwr p { font: 600 13.5px/1.45 var(--f-body); color: #d9d4cb; }
+.acc-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.acc-opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; margin-top: 8px; padding: 12px 14px; text-align: left; cursor: pointer; color: #f3f0ea; background: rgba(0, 0, 0, .25); border: 2px solid #2c2930; transition: border-color .2s; }
+.acc-opt:hover { border-color: #f1e4f7; }
+.acc-opt b { display: block; font: 800 13px/1.3 var(--f-body); }
+.acc-opt small { display: block; margin-top: 3px; font: 600 12px/1.4 var(--f-body); color: #8a847c; }
+.acc-warn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-top: 12px; padding: 10px 14px; font: 600 12.5px/1.5 var(--f-body); color: #f2dfae; background: rgba(245, 199, 75, .07); border: 2px solid rgba(245, 199, 75, .3); }
+.acc-warn .mci { width: 26px; height: 26px; }
+.acc-warn.bad { color: #ffd6d0; background: rgba(160, 40, 30, .18); border-color: #a33a2e; }
+.x-form .acc-warn { grid-column: 1 / -1; margin-top: 0; }
+.acc-new { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+
+/* ------------------------------------------------------------------ l'ancien design -- */
+.acc-classic .acc-two { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); gap: 22px; margin-top: 16px; align-items: start; }
+.acc-classic .acc-two > div:first-child > .btn { margin-top: 10px; width: 100%; }
+@media (max-width: 900px) { .acc-classic .acc-two, .acc-pwr { grid-template-columns: 1fr; } .acc-btns { justify-content: flex-start; } }
+
+/* ------------------------------------------------------------------ l'écran de connexion -- */
+.acc-login .card > p code { color: #e48ef0; font: 700 1em ui-monospace, Consolas, monospace; }
+#acc-signin { width: 100%; display: grid; gap: 12px; text-align: left; }
+#acc-signin label > span { display: block; margin-bottom: 6px; font: 800 11px/1 var(--f-body); letter-spacing: 1.3px; text-transform: uppercase; color: #8a847c; }
+#acc-signin .input { width: 100%; height: 44px; font-size: 15px; }
+#acc-signin button { height: 46px; width: 100%; }
+#acc-signin button:disabled { opacity: .55; }
+.acc-in-err { font: 700 13px/1.4 var(--f-body); color: #ffb4a8 !important; }
+.acc-in-bad { color: #fecaca !important; }
+.acc-in-or { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; width: 100%; font: 800 11px/1 var(--f-body); letter-spacing: 1.3px; text-transform: uppercase; color: #8a847c; }
+.acc-in-or::before, .acc-in-or::after { content: ""; height: 2px; background: rgba(255, 255, 255, .1); }

@@ -1,0 +1,54 @@
+/* Nouveau design : styles propres à la page « tableau ». */
+
+/* le premier écran (la maquette) ; le haut de la suite dépasse pour qu'on sache qu'elle est là */
+.n2-tableau .tb-fold { height: calc(100% - 34px); min-height: 640px; }
+.n2-tableau .ph p { line-height: 1.35; }
+
+.n2-tableau .nkpi { min-width: 0; }
+.n2-tableau .nkpi .k > span { min-width: 0; }
+.n2-tableau .nkpi .v { white-space: nowrap; overflow: hidden; }
+.n2-tableau .tb-ksub { display: flex; align-items: center; gap: 8px; height: 24px; overflow: hidden; white-space: nowrap; font: 700 11px/1 var(--f); color: var(--dim); }
+.n2-tableau .tb-ksub .verdict { height: 20px; flex: none; margin-left: 2px; font-style: normal; }
+.n2-tableau .tb-heads { display: flex; align-items: center; gap: 7px; padding: 0 4px; }
+.n2-tableau .tb-heads .head { width: 18px; height: 18px; box-shadow: 0 0 0 2px #0b0a0d; }
+.n2-tableau .nlegend em { margin-left: 4px; font-style: normal; color: var(--dim); }
+
+.n2-tableau .pg > .col:last-child .nslot { min-height: 190px; }
+.n2-tableau .tb-beacon, .n2-tableau .tb-worlds { flex: none; }
+.n2-tableau .tb-beacon .beacon-note { margin: 0; padding: 0; border: 0; }
+.n2-tableau .tb-wlist { max-height: 266px; overflow: auto; margin-right: -8px; padding-right: 8px; }
+.n2-tableau .wrow { padding: 6px 0; row-gap: 3px; }
+.n2-tableau .wrow > div:not(.vial) { min-width: 0; }
+.n2-tableau .wrow b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: uppercase; }
+.n2-tableau .wrow .vial i { min-width: 0; }
+@media (max-height: 880px) {
+  .n2-tableau .wrow { padding: 5px 0; }
+  .n2-tableau .tb-wlist { max-height: 184px; }
+}
+
+/* la suite : le serveur, l'activité, les modules */
+.n2-tableau .tb-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); align-items: stretch; gap: 22px; padding: 10px 28px 20px; }
+.n2-tableau .tb-more > .col > .fr { flex: 1; }
+.n2-tableau .tb-server .srv { grid-template-columns: 64px minmax(0, 1fr); }
+.n2-tableau .tb-server .srv .m { overflow: hidden; white-space: pre-line; }
+.n2-tableau .tb-server .srv .n { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.n2-tableau .tb-act .jrow { grid-template-columns: auto minmax(0, 1fr) auto; }
+.n2-tableau .tb-act .jrow time { white-space: nowrap; }
+.n2-tableau .tb-mods { display: grid; }
+.n2-tableau .tb-mod { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 6px; color: var(--text); text-decoration: none; border-top: 1px solid rgba(255, 255, 255, .07); transition: background .2s, padding .3s var(--damp); }
+.n2-tableau .tb-mod:first-child { border-top: 0; }
+.n2-tableau .tb-mod:hover { background: linear-gradient(90deg, rgba(228, 142, 240, .1), transparent); padding-left: 12px; }
+.n2-tableau .tb-mod b { display: block; font: 400 16px/1 var(--f-px); text-transform: uppercase; text-shadow: 0 2px 0 #000; }
+.n2-tableau .tb-mod small { display: block; margin-top: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 11.5px/1.3 var(--f); color: var(--dim); }
+.n2-tableau .tb-tag { padding: 4px 7px 3px; font: 800 9px/1 var(--f); font-style: normal; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: #17131c; border: 2px solid #37323d; white-space: nowrap; }
+.n2-tableau .tb-tag.installed { color: #0b140c; background: var(--green); border-color: var(--green); }
+.n2-tableau .tb-tag.available { color: #2a1a05; background: var(--gold); border-color: var(--gold); }
+
+@media (max-width: 1240px) {
+  .n2-tableau .tb-fold { height: auto; min-height: 0; }
+  .n2-tableau .tb-wlist { max-height: none; }
+}
+@media (max-width: 720px) {
+  .n2-tableau .tb-more { padding: 8px 12px 18px; }
+}
+html.n2-flat .n2-tableau .nslot, html.n2-flat .n2-tableau .tb-beacon { display: none; }

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NyxCore Panel</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=55">
+  <link rel="stylesheet" href="hub.css?v=53">
+  <link rel="stylesheet" href="player.css?v=52">
+  <link rel="stylesheet" href="assistant/assistant.css?v=64">
+  <link rel="stylesheet" href="pro.css?v=52">
+  <link rel="stylesheet" href="lux.css?v=52">
+  <link rel="stylesheet" href="dungeons.css?v=66">
+  <link rel="stylesheet" href="dungeons-nyxie.css?v=67">
+  <link rel="stylesheet" href="x/x.css?v=6">
+  <link rel="stylesheet" href="x/voxel.css?v=3">
+  <link rel="stylesheet" href="x/ink.css?v=2">
+  <link rel="stylesheet" href="x/model3d.css?v=1">
+  <link rel="stylesheet" href="x/mythicmobs.css?v=1">
+  <link rel="stylesheet" href="x/oraxen.css?v=2">
+  <link rel="stylesheet" href="x/atelier.css?v=3">
+  <link rel="stylesheet" href="x/mod-plus.css?v=9">
+  <link rel="stylesheet" href="x/mod.css?v=7">
+  <link rel="stylesheet" href="x/perf.css?v=6">
+  <link rel="stylesheet" href="x/worldguard.css?v=1">
+  <link rel="stylesheet" href="x/essentials.css?v=2">
+  <link rel="stylesheet" href="x/vault.css?v=2">
+  <link rel="stylesheet" href="x/luckperms.css?v=2">
+  <link rel="stylesheet" href="x/modelengine.css?v=2">
+  <link rel="stylesheet" href="x/citizens.css?v=1">
+  <link rel="stylesheet" href="x/nexo.css?v=1">
+  <link rel="stylesheet" href="x/itemsadder.css?v=1">
+  <link rel="stylesheet" href="x/worldedit.css?v=2">
+  <link rel="stylesheet" href="x/coreprotect.css?v=1">
+  <link rel="stylesheet" href="x/multiverse.css?v=1">
+  <link rel="stylesheet" href="x/placeholderapi.css?v=1">
+  <link rel="stylesheet" href="x/decentholograms.css?v=2">
+  <link rel="stylesheet" href="x/shopkeepers.css?v=1">
+  <link rel="stylesheet" href="x/mmoitems.css?v=1">
+  <!-- nouveau design (v2/) ; l'ancienne interface est dans classic.html (config panel.design: classic) -->
+  <link rel="stylesheet" href="v2/css/base.css?v=1">
+  <link rel="stylesheet" href="v2/css/pages.css?v=1">
+  <link rel="stylesheet" href="v2/css/accueil.css?v=2">
+  <link rel="stylesheet" href="v2/css/shell.css?v=1">
+  <link rel="stylesheet" href="v2/css/tableau.css?v=1">
+  <link rel="stylesheet" href="v2/css/joueurs.css?v=1">
+  <link rel="stylesheet" href="v2/css/console.css?v=1">
+  <link rel="stylesheet" href="v2/css/reglages.css?v=1">
+  <link rel="stylesheet" href="v2/css/journal.css?v=1">
+  <link rel="stylesheet" href="v2/css/acces.css?v=2">
+  <link rel="stylesheet" href="v2/css/modules.css?v=1">
+  <link rel="stylesheet" href="v2/css/integrations.css?v=1">
+  <link rel="stylesheet" href="v2/css/perf.css?v=1">
+  <link rel="stylesheet" href="v2/css/nyxie.css?v=1">
+  <link rel="stylesheet" href="x/access.css?v=1">
+  <link rel="stylesheet" href="v2/css/connexion.css?v=1">
+  <script src="boot.js?v=55"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="side" id="side">
+      <a class="brand" href="#/accueil">
+        <img src="assets/logo.png" alt="" class="brand-logo">
+        <span class="brand-name">Nyx<b>Core</b></span>
+      </a>
+      <div class="server-chip">
+        <span class="dot live"></span>
+        <div>
+          <strong id="server-name">Survie Nyx</strong>
+          <small>Paper 1.21.11 · 127.0.0.1:25565</small>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-foot">
+        <span data-i18n="side.free">NyxCore 1.0 · free</span>
+        <a href="#/modules" data-i18n="nav.modules">Modules</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <button class="burger" id="burger" aria-label="Menu" data-i18n-aria="aria.menu"><span></span><span></span><span></span></button>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-right">
+          <div class="pill"><span class="dot live"></span><span id="top-tps">20.0</span> TPS</div>
+          <div class="pill"><img src="assets/items/emerald.png" class="px ico-12" alt=""><span id="top-players">14</span>/50</div>
+          <div class="me">
+            <canvas class="head head-28" data-head="Hugo"></canvas>
+            <div><strong>Hugo</strong><small>Administrator</small></div>
+          </div>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <div class="drawer-back" id="drawer-back" hidden></div>
+  <aside class="drawer" id="drawer" hidden></aside>
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- langues : moteur (i18n.js) puis textes anglais et français, avant tout le reste -->
+  <script src="i18n.js?v=52"></script>
+  <script src="i18n/en.js?v=57"></script>
+  <script src="i18n/fr.js?v=57"></script>
+  <script src="i18n/es.js?v=57"></script>
+  <script src="i18n/de.js?v=57"></script>
+  <script src="app.js?v=60"></script>
+  <script src="hub.js?v=57"></script>
+  <script src="player.js?v=53"></script>
+  <script src="blocks.js?v=1"></script>
+  <script src="integrations.js?v=54"></script>
+  <script src="regions.js?v=53"></script>
+  <script src="x/x.js?v=7"></script>
+  <script src="x/x.i18n.js?v=2"></script>
+  <script src="x/access.i18n.js?v=1"></script>
+  <script src="access.js?v=1"></script>
+  <script src="x/voxel.js?v=4"></script>
+  <script src="x/ink.js?v=1"></script>
+  <script src="x/model3d.js?v=6"></script>
+  <script src="x/mythicmobs.i18n.js?v=1"></script>
+  <script src="x/mythicmobs.js?v=1"></script>
+  <script src="x/oraxen.i18n.js?v=1"></script>
+  <script src="x/oraxen.js?v=10"></script>
+  <script src="x/atelier.i18n.js?v=2"></script>
+  <script src="x/recolor.js?v=1"></script>
+  <script src="x/atelier.js?v=8"></script>
+  <script src="x/mod.i18n.js?v=1"></script>
+  <script src="x/mod.js?v=2"></script>
+  <script src="x/nyxpack.i18n.js?v=2"></script>
+  <script src="x/mod-plus.i18n.js?v=13"></script>
+  <script src="x/mod-config.js?v=2"></script>
+  <script src="x/nyxpack-plus.js?v=4"></script>
+  <script src="x/nyxpack-mur.js?v=1"></script>
+  <script src="x/nyxpack-recettes.js?v=4"></script>
+  <script src="x/mod-vitrine.js?v=6"></script>
+  <script src="x/nyxpack.js?v=9"></script>
+  <script src="x/worldguard.i18n.js?v=1"></script>
+  <script src="x/worldguard.js?v=1"></script>
+  <script src="x/essentials.i18n.js?v=1"></script>
+  <script src="x/essentials.js?v=1"></script>
+  <script src="x/vault.i18n.js?v=1"></script>
+  <script src="x/vault.js?v=1"></script>
+  <script src="x/luckperms.i18n.js?v=1"></script>
+  <script src="x/luckperms.js?v=1"></script>
+  <script src="x/modelengine.i18n.js?v=1"></script>
+  <script src="x/modelengine.js?v=1"></script>
+  <script src="x/nyxmodels.i18n.js?v=2"></script>
+  <script src="x/nyxmodels-plus.js?v=4"></script>
+  <script src="x/nyxmodels-studio.js?v=4"></script>
+  <script src="x/nyxmodels.js?v=9"></script>
+  <script src="x/nyxmobs.i18n.js?v=3"></script>
+  <script src="x/nyxmobs-plus.js?v=8"></script>
+  <script src="x/nyxmobs-editor.js?v=3"></script>
+  <script src="x/nyxmobs-forge.js?v=5"></script>
+  <script src="x/nyxmobs.js?v=9"></script>
+  <script src="x/perf.i18n.js?v=5"></script>
+  <script src="x/perf.js?v=9"></script>
+  <script src="x/citizens.i18n.js?v=1"></script>
+  <script src="x/citizens.js?v=1"></script>
+  <script src="x/nexo.i18n.js?v=1"></script>
+  <script src="x/nexo.js?v=1"></script>
+  <script src="x/itemsadder.i18n.js?v=1"></script>
+  <script src="x/itemsadder.js?v=1"></script>
+  <script src="x/worldedit.i18n.js?v=1"></script>
+  <script src="x/worldedit.js?v=1"></script>
+  <script src="x/coreprotect.i18n.js?v=1"></script>
+  <script src="x/coreprotect.js?v=1"></script>
+  <script src="x/multiverse.i18n.js?v=1"></script>
+  <script src="x/multiverse.js?v=1"></script>
+  <script src="x/placeholderapi.i18n.js?v=1"></script>
+  <script src="x/placeholderapi.js?v=2"></script>
+  <script src="x/decentholograms.i18n.js?v=1"></script>
+  <script src="x/decentholograms.js?v=1"></script>
+  <script src="x/shopkeepers.i18n.js?v=1"></script>
+  <script src="x/shopkeepers.js?v=1"></script>
+  <script src="x/mmoitems.i18n.js?v=1"></script>
+  <script src="x/mmoitems.js?v=1"></script>
+  <script src="assistant/actions.js?v=52"></script>
+  <script src="assistant/assistant.js?v=66"></script>
+  <script type="module" src="v2/main.js?v=2"></script>
+</body>
+</html>

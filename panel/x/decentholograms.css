@@ -1,0 +1,116 @@
+/* NyxCore — page DecentHolograms (x/decentholograms.js) : mondes, liste, carte, aperçu comme en jeu, éditeur de lignes. */
+
+.dh-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dh-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dh-worlds { display: flex; gap: 8px; flex-wrap: wrap; }
+.dh-world { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; cursor: pointer; font: 400 12px/1 var(--f-pixel); letter-spacing: .4px; color: rgba(243, 240, 234, .6);
+  background: linear-gradient(180deg, #17131b, #100c13); border: 2px solid #302b36; box-shadow: 0 0 0 2px #0a080c; transition: color .2s, border-color .2s, transform .3s var(--dg-spring); }
+.dh-world .mci { width: 22px; }
+.dh-world em { font: 400 10px/1 var(--f-pixel); font-style: normal; color: #2a1a05; background: #8d8993; padding: 3px 5px 2px; }
+.dh-world:hover { color: #fff; border-color: #6b6772; transform: translateY(-2px); }
+.dh-world.on { color: #fff; border-color: var(--dg-lilac); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 24%, #1d1722), #120e16); box-shadow: 0 0 0 2px #0a080c, 0 0 18px -6px var(--c); }
+.dh-world.on em { background: var(--dg-gold); }
+
+.dh-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.dh-left .x-rows { max-height: 420px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4750 transparent; padding-right: 2px; }
+.dh-map-card .x-card-b { padding: 0; }
+.dh-plan { display: block; width: 100%; background: #0b0910; }
+.dh-seg { display: inline-flex; background: #0d0a10; border: 2px solid #2b2730; box-shadow: 0 0 0 2px #0a080c; }
+.dh-seg button { padding: 6px 11px 5px; border: 0; background: transparent; cursor: pointer; font: 400 10px/1 var(--f-pixel); letter-spacing: .5px; text-transform: uppercase; color: var(--dim); }
+.dh-seg button:hover:not(.on) { color: #fff; }
+.dh-seg button.on { color: #120d16; background: #f1e4f7; }
+.dh-sub span { font-weight: 700; }
+
+/* ------------------------------------------------------------------ aperçu comme en jeu -- */
+/* ciel de nuit (dégradés seulement), l'hologramme qui flotte, une rangée de vrais blocs d'herbe du jeu */
+.dh-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 250px; margin: -6px -6px 2px; padding: 30px 12px 58px; overflow: hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, .7), transparent 60%), radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, .5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 47% 12%, rgba(255, 255, 255, .6), transparent 60%), radial-gradient(1px 1px at 66% 30%, rgba(255, 255, 255, .45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 16%, rgba(255, 255, 255, .65), transparent 60%), radial-gradient(1px 1px at 92% 46%, rgba(255, 255, 255, .4), transparent 60%),
+    radial-gradient(1px 1px at 6% 56%, rgba(255, 255, 255, .35), transparent 60%), radial-gradient(1px 1px at 74% 58%, rgba(255, 255, 255, .3), transparent 60%),
+    radial-gradient(55% 45% at 50% 62%, color-mix(in srgb, var(--r) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, #0a0d24 0%, #141a3c 55%, #1d2147 100%);
+  border: 2px solid #2b2730; box-shadow: inset 0 0 0 2px #0a080c, inset 0 -40px 60px -30px rgba(0, 0, 0, .6); }
+.dh-stage.small { min-height: 150px; margin: 0; padding: 20px 10px 46px; }
+.dh-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; z-index: 0; image-rendering: pixelated;
+  background: url("../assets/mc/block/grass_block_side.png") repeat-x 0 0 / 32px 32px; filter: brightness(.55) saturate(.9); box-shadow: 0 -2px 0 rgba(0, 0, 0, .35); }
+.dh-stage.small .dh-ground { height: 24px; background-size: 24px 24px; }
+.dh-holo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.dh-stage.off .dh-holo { filter: grayscale(1); opacity: .35; }
+.dh-offtag { position: absolute; z-index: 2; left: 50%; top: 12px; transform: translateX(-50%); padding: 5px 9px 4px; font: 400 10px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase;
+  color: #ffd6d0; background: rgba(13, 10, 16, .9); border: 2px solid #a33a2e; box-shadow: 0 0 0 2px #0a080c; white-space: nowrap; }
+.dh-void { position: relative; z-index: 1; color: #9aa0c8; font-size: 12.5px; padding: 30px 0; }
+
+.dh-l { height: var(--h); display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; position: relative; }
+.dh-l[data-x-act] { cursor: pointer; }
+.dh-l[data-x-act]:hover::after, .dh-l.on::after { content: ""; position: absolute; inset: 0 -8px; border: 2px dashed color-mix(in srgb, var(--r) 70%, transparent); pointer-events: none; }
+.dh-l.on::after { border-style: solid; border-color: #fff; box-shadow: 0 0 14px -2px var(--r); }
+/* texte : police du jeu, fond d'étiquette translucide, ombre portée au quart de la couleur (comme en jeu) */
+/* la police du HUD du panneau n'a que des capitales : Pixelify Sans (vraies minuscules, chasse de pixels) est plus proche du jeu */
+.dh-tx { display: block; max-width: 100%; overflow: hidden; white-space: pre; padding: 2px 4px 1px; font: 500 16px/1.05 "Pixelify Sans", var(--f-pixel); letter-spacing: .2px; text-align: center;
+  background: rgba(0, 0, 0, .25); }
+.dh-tx span { text-shadow: 2px 2px 0 color-mix(in srgb, currentColor 25%, #000); }
+.dh-stage.small .dh-tx { font-size: 14px; }
+.dh-ph { text-decoration: underline dotted rgba(245, 199, 75, .8) !important; text-underline-offset: 3px; }
+.dh-obf { filter: blur(1.3px); }
+/* objet flottant : il tourne sur lui-même comme un objet posé au sol */
+.dh-item { display: grid; place-items: center; perspective: 300px; }
+.dh-item .mci { width: 34px; height: 34px; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .45)); animation: dh-turn 4.6s ease-in-out infinite; }
+.dh-item .abbr { font: 400 10px var(--f-pixel); color: #fff; }
+.dh-icon.ench .mci { filter: drop-shadow(0 0 5px #b06cff) drop-shadow(0 0 2px #e0b0ff) drop-shadow(0 3px 0 rgba(0, 0, 0, .45)); animation: dh-turn 4.6s ease-in-out infinite, dh-glint 2.4s ease-in-out infinite; }
+.dh-stage.small .dh-item .mci { width: 28px; height: 28px; }
+/* l'objet se balance et flotte (jamais vu par la tranche, contrairement à un tour complet) */
+@keyframes dh-turn { 0%, 100% { transform: rotateY(-38deg) translateY(0); } 50% { transform: rotateY(38deg) translateY(-3px); } }
+@keyframes dh-glint { 0%, 100% { opacity: 1; } 50% { opacity: .8; } }
+.dh-hd { width: 40px; height: 40px; box-shadow: 0 4px 0 rgba(0, 0, 0, .4) !important; }
+.dh-smallhead .dh-hd { width: 28px; height: 28px; }
+.dh-stage.small .dh-hd { width: 32px; height: 32px; }
+.dh-stage.small .dh-smallhead .dh-hd { width: 22px; height: 22px; }
+.dh-entity { flex-direction: column; gap: 2px; }
+.dh-entity small { font: 400 9px/1 var(--f-pixel); color: #cfd3ff; text-shadow: 1px 1px 0 #000; }
+
+/* ------------------------------------------------------------------ fiche -- */
+.dh-detail { gap: 11px; }
+.dh-idle .x-stats { margin-top: 4px; }
+.dh-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.dh-pages button { padding: 6px 10px 5px; cursor: pointer; font: 400 10px/1 var(--f-pixel); letter-spacing: .5px; text-transform: uppercase; color: rgba(243, 240, 234, .65);
+  background: #17131b; border: 2px solid #302b36; box-shadow: 0 0 0 2px #0a080c; transition: border-color .2s, color .2s; }
+.dh-pages button:hover { color: #fff; border-color: #6b6772; }
+.dh-pages button.on { color: #2a1a05; background: var(--dg-gold); border-color: #fff3c4; }
+.dh-pages button.add { color: #c9ffcb; border-color: #2f7a35; }
+.dh-pages button.del:hover { background: #a8352a; border-color: #ffb4a8; color: #fff; }
+
+.dh-sec { text-align: left; padding-top: 11px; border-top: 2px solid rgba(255, 255, 255, .05); }
+.dh-sec h4 { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font: 400 12px/1 var(--f-pixel); letter-spacing: .6px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 #000; }
+.dh-sec h4 em { font: 400 10px/1 var(--f-pixel); font-style: normal; color: #2a1a05; background: var(--dg-gold); padding: 3px 5px 2px; }
+.dh-sec .dim { font-size: 12.5px; margin-bottom: 8px; }
+.dh-small { padding: 7px 12px !important; font-size: 11px !important; margin-top: 6px; }
+
+.dh-lns { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4750 transparent; }
+.dh-ln { display: grid; grid-template-columns: 18px 24px minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 4px 6px 4px 8px; background: rgba(0, 0, 0, .25); border: 2px solid #2b2730;
+  transition: border-color .2s, background .2s; }
+.dh-ln.on { border-color: var(--r); background: color-mix(in srgb, var(--r) 10%, rgba(0, 0, 0, .25)); }
+.dh-ln-n { font: 400 10px/1 var(--f-pixel); color: var(--dim); text-align: right; }
+.dh-ln-ic { display: grid; place-items: center; }
+.dh-ln-ic .mci { width: 20px; height: 20px; }
+.dh-hd-s { width: 20px; height: 20px; }
+.dh-ln-raw { min-width: 0; padding: 4px 0; border: 0; background: none; cursor: pointer; text-align: left; color: #e9ddff; font: 600 12px ui-monospace, Consolas, monospace;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh-ln-raw:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--r); }
+.dh-ln-b { display: flex; gap: 3px; }
+.dh-ic { width: 24px; height: 24px; display: grid; place-items: center; padding: 0; cursor: pointer; color: var(--text); font: 800 11px var(--f-body); background: #1c1820; border: 2px solid #3a3740; transition: border-color .2s, background .2s; }
+.dh-ic:hover:not(:disabled) { border-color: var(--dg-lilac); }
+.dh-ic:disabled { opacity: .3; cursor: default; }
+.dh-ic.del:hover { background: #a8352a; border-color: #ffb4a8; }
+
+.dh-acts { display: flex; flex-direction: column; gap: 4px; }
+.dh-act { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 6px 5px 8px; background: rgba(0, 0, 0, .25); border: 2px solid #2b2730; }
+.dh-act b { font: 400 11px/1 var(--f-pixel); color: #fff; letter-spacing: .4px; }
+.dh-act-d { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* fenêtres : l'aide d'un interrupteur passe à la ligne ; aperçu */
+#x-dialog:has([data-dh-form]) .x-toggle { flex-wrap: wrap; }
+.dh-dprev .dh-stage { --r: #06b6d4; }
+
+@media (max-width: 640px) { .dh-tools { width: 100%; } .dh-stage { min-height: 200px; } }

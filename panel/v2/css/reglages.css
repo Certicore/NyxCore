@@ -1,0 +1,71 @@
+/* Nouveau design : styles propres à la page « reglages ». */
+
+/* les interrupteurs : de vraies cases à cocher (nsw() de core.js), dessinées comme le .sw de la maquette */
+.n2-reglages .sw-l { position: relative; display: inline-flex; flex: none; width: 46px; height: 24px; cursor: pointer; }
+.n2-reglages .sw-l input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.n2-reglages .sw-l .sw { display: block; }
+.n2-reglages .sw-l input:checked + .sw { background: #1d6a27; border-color: var(--green); }
+.n2-reglages .sw-l input:checked + .sw i { transform: translateX(22px); background: #d6ffd8; box-shadow: inset 0 -3px 0 #62d86a, 0 0 10px rgba(84, 211, 92, .7); }
+.n2-reglages .sw-l input:focus-visible + .sw { outline: 2px solid var(--lilac); outline-offset: 2px; }
+
+.n2-reglages .opt code { font: 600 11.5px/1.3 var(--f-mono); color: var(--dim); }
+.n2-reglages .h .rg-more { order: 3; font: 700 11px/1 var(--f); letter-spacing: .3px; text-transform: none; color: var(--dim); }
+
+/* MOTD : l'aperçu comme dans la liste des serveurs, et ses deux lignes réunies dans un seul champ */
+.n2-reglages .srv .m { overflow: hidden; white-space: pre; }
+.n2-reglages .srv > div { min-width: 0; }
+.n2-reglages .srv .n { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.n2-reglages .rg-lines { min-height: 0; padding: 6px 0; resize: none; }
+.n2-reglages .rg-lines:focus-within { border-color: var(--ether); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 3px rgba(228, 142, 240, .18); }
+.n2-reglages .rg-lines label { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; }
+.n2-reglages .rg-lines i { width: 10px; flex: none; font: 700 10px/1 var(--f-mono); font-style: normal; color: var(--dim); text-align: right; }
+.n2-reglages .rg-lines input { flex: 1; min-width: 0; height: 26px; padding: 0; background: none; border: 0; outline: 0; font: 600 13px/1.5 var(--f-mono); color: #fff; }
+.n2-reglages .line .nbtn { flex: none; }
+.n2-reglages .rg-motd, .n2-reglages .rg-motd + .rg-ann { flex-shrink: 0; }
+.n2-reglages .rg-motd + .rg-ann { flex-shrink: 1; min-height: 250px; }
+
+/* les champs de nombre (joueurs max, intervalle des annonces) */
+.n2-reglages .rg-num { width: 62px; height: 30px; padding: 2px 4px 0; text-align: center; background: rgba(0, 0, 0, .45); border: 2px solid #3a3740; outline: 0; font: 400 16px/1 var(--f-px); color: #fff; -moz-appearance: textfield; appearance: textfield; }
+.n2-reglages .rg-num::-webkit-outer-spin-button, .n2-reglages .rg-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.n2-reglages .rg-num:focus { border-color: var(--ether); box-shadow: 0 0 0 3px rgba(228, 142, 240, .18); }
+.n2-reglages .rg-ann .opt b { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.n2-reglages .rg-ann .rg-num { width: 56px; }
+
+/* les lignes d'annonce : le balisage d'annRow() (app.js) : champ, ▶, ×, puis l'aperçu, montré en premier comme dans la maquette */
+.n2-reglages .rg-ann .h { margin-bottom: 8px; }
+.n2-reglages .rg-ann > .opt { padding: 7px 0; }
+.n2-reglages .ann-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "prev send del" "text send del"; align-items: center; column-gap: 8px; row-gap: 3px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.n2-reglages .ann-prev { grid-area: prev; min-height: 18px; padding: 0; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; background: none; border-radius: 0; font: 400 16px/1.25 var(--f-px); text-shadow: 0 2px 0 #000; }
+.n2-reglages .ann-row input.ann-text { grid-area: text; width: 100%; height: 24px; padding: 0 8px; background: rgba(0, 0, 0, .32); border: 2px solid #2c2930; border-radius: 0; box-shadow: none; outline: 0; font: 500 11.5px/1 var(--f-mono); color: var(--muted); }
+.n2-reglages .ann-row input.ann-text:focus { border-color: var(--ether); color: #fff; box-shadow: 0 0 0 3px rgba(228, 142, 240, .18); }
+.n2-reglages .ann-row input.ann-text::placeholder { color: #6c665f; }
+.n2-reglages .ann-row button.btn { width: 30px; height: 30px; min-height: 0; display: grid; place-items: center; padding: 0; background: rgba(0, 0, 0, .4); border: 2px solid #3a3740; border-radius: 0; box-shadow: none; font: 800 13px/1 var(--f); color: var(--muted); transform: none; filter: none; text-shadow: none; transition: border-color .2s, color .2s, box-shadow .2s; }
+.n2-reglages .ann-row button.btn:hover { background: rgba(0, 0, 0, .4); border-color: var(--lilac); color: #fff; box-shadow: 0 0 14px -4px var(--ether); }
+.n2-reglages .ann-row button.ann-send { grid-area: send; }
+.n2-reglages .ann-row button.ann-del { grid-area: del; }
+.n2-reglages .ann-empty { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.n2-reglages .rg-ann .line { align-items: flex-end; flex-wrap: wrap; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.n2-reglages .rg-ann .line small { flex: 1; min-width: 160px; }
+.n2-reglages .rg-btns { display: flex; gap: 8px; }
+
+/* le nombre de places, réglé au clavier ou avec − et + */
+.n2-reglages .stepper .rg-num { width: 70px; }
+
+/* la liste blanche, sous le lieu */
+.n2-reglages .rg-wl .search { flex: none; padding-right: 4px; }
+.n2-reglages .rg-wl .search input { height: 100%; }
+.n2-reglages .rg-add { flex: none; height: 28px; padding: 2px 10px 0; font: 800 10px/1 var(--f); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: rgba(0, 0, 0, .35); border: 2px solid #3a3740; cursor: pointer; transition: all .2s; }
+.n2-reglages .rg-add:hover { border-color: var(--lilac); color: #fff; }
+.n2-reglages .rg-wl .nwl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.n2-reglages .rg-wl .nwl .head { margin-left: 4px; }
+/* de la place sous la dernière ligne : elle peut remonter au-dessus du bouton de Nyxie */
+.n2-reglages .rg-wl .scroll { padding-bottom: 56px; }
+.n2-reglages .pg > .col:last-child .nslot { min-height: 190px; }
+.n2-reglages .rg-wl { flex: 1.15; min-height: 200px; }
+
+@media (max-width: 1240px) {
+  .n2-reglages .rg-wl { flex: none; }
+  .n2-reglages .rg-wl .scroll { max-height: 360px; overflow: auto; }
+  .n2-reglages .rg-motd + .rg-ann { min-height: 0; }
+}
+html.n2-flat .n2-reglages .nslot { display: none; }

@@ -1,0 +1,201 @@
+/* ==========================================================================
+   NyxCore — variante « Pro ».
+   Active quand <html data-theme="pro"> (menu du profil > Apparence, ou ?theme=pro).
+   Même nuit violette, mêmes polices (Pixelify Sans, Silkscreen, Manrope), mêmes objets du jeu ;
+   en moins : photos de fond, lueurs, inclinaisons, majuscules criardes, flous. Surfaces pleines, filets fins,
+   tailles plus calmes, une seule couleur d'accent par élément.
+   ========================================================================== */
+
+html[data-theme="pro"] {
+  --p-bg: #0b0715;
+  --p-surface: #120b1f;
+  --p-surface-2: #181026;
+  --p-raise: #1e1430;
+  --p-line: rgba(205, 160, 255, .1);
+  --p-line-2: rgba(205, 160, 255, .18);
+  --p-r: 12px;
+}
+html[data-theme="pro"] body { background: radial-gradient(1100px 380px at 50% -160px, rgba(168, 85, 247, .1), transparent 70%), var(--p-bg); }
+
+/* ---------------------------------------------------------------- fonds et effets retirés -- */
+html[data-theme="pro"] .fs-bg,
+html[data-theme="pro"] .fs-page::before,
+html[data-theme="pro"] .pts { display: none; }
+html[data-theme="pro"] .fs-page { padding: 0 32px 48px; }
+
+/* ---------------------------------------------------------------------- barre d'onglets -- */
+html[data-theme="pro"] .fs-page .fs-nav {
+  height: 60px; margin: 0 -32px; padding: 0 32px; gap: 28px;
+  background: rgba(11, 7, 21, .92); border-bottom: 1px solid var(--p-line); backdrop-filter: none;
+}
+html[data-theme="pro"] .fs-brand img { width: 30px; height: 30px; filter: none; }
+html[data-theme="pro"] .fs-brand span { font-size: 21px; }
+html[data-theme="pro"] .fs-tabs a {
+  padding: 0 12px; font: 500 15px/1 var(--f-pixel); text-transform: none; letter-spacing: .2px; color: var(--muted);
+}
+html[data-theme="pro"] .fs-tabs a:hover { color: var(--text); }
+html[data-theme="pro"] .fs-tabs a.on { color: var(--text); text-shadow: none; }
+html[data-theme="pro"] .fs-tabs a.on::after { left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--violet); box-shadow: none; transform: none; }
+html[data-theme="pro"] .fs-stat { transform: none; padding: 6px 11px; border-radius: 8px; font-size: 13px; background: var(--p-surface); border-color: var(--p-line); }
+html[data-theme="pro"] .fs-stat > * { transform: none; }
+html[data-theme="pro"] .fs-me b { font-size: 13px; }
+html[data-theme="pro"] .fs-menu { background: var(--p-surface-2); border-color: var(--p-line-2); border-radius: 10px; backdrop-filter: none; }
+html[data-theme="pro"] .fs-menu a, html[data-theme="pro"] .fs-menu button { font: 600 13px var(--f-body); text-transform: none; padding: 9px 11px; border-radius: 7px; }
+html[data-theme="pro"] .fs-menu a:hover, html[data-theme="pro"] .fs-menu a.on { background: var(--p-raise); }
+
+/* menu du profil ouvert : la page (isolée) passe au-dessus de Nyxie (z-index 90) le temps du menu (les deux thèmes) */
+body.menu-open .fs-page, body.menu-open .fs-home { z-index: 95; }
+
+/* choix du thème dans le menu du profil (les deux thèmes) */
+.fs-menu-sep { margin: 6px 6px 4px; padding-top: 8px; border-top: 1px solid var(--line); font: 400 9px var(--f-label); letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+.fs-theme { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px 4px; }
+.fs-theme.fs-theme-3 { grid-template-columns: repeat(3, 1fr); }
+.fs-menu .fs-theme button { padding: 7px 8px; text-align: center; border-radius: 8px; color: var(--muted); border: 1px solid var(--line); font-size: 14px; }
+.fs-menu .fs-theme button.on { color: #fff; background: rgba(168, 85, 247, .22); border-color: rgba(168, 85, 247, .5); }
+html[data-theme="pro"] .fs-menu .fs-theme button { font: 600 12.5px var(--f-body); }
+
+/* ---------------------------------------------------------------------------- contenu -- */
+html[data-theme="pro"] .fs-content { max-width: 1280px; margin-top: 28px; gap: 18px; animation: none; }
+html[data-theme="pro"] .fs-content .h-title h1 { font-size: 26px; text-transform: none; letter-spacing: .2px; text-shadow: none; }
+html[data-theme="pro"] .h-title p { font-size: 13.5px; }
+html[data-theme="pro"] .h-title .ib.lg { width: 40px; height: 40px; border-radius: 10px; }
+html[data-theme="pro"] .h-title .ib.lg img { width: 24px; height: 24px; }
+
+/* cases d'icônes : la couleur de l'objet en teinte légère, sans relief ni halo */
+html[data-theme="pro"] .ib {
+  background: color-mix(in srgb, var(--c) 15%, transparent); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
+  box-shadow: none;
+}
+html[data-theme="pro"] .ib img { filter: none; }
+
+html[data-theme="pro"] .card,
+html[data-theme="pro"] .fs-content .card,
+html[data-theme="pro"] .fs-content .mod-card {
+  background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--p-r); box-shadow: none; backdrop-filter: none;
+}
+html[data-theme="pro"] .card h2 { color: var(--dim); margin-bottom: 16px; }
+html[data-theme="pro"] .card h2 .more { color: var(--muted); font-weight: 700; }
+html[data-theme="pro"] .card h2 .more:hover { color: var(--text); }
+html[data-theme="pro"] .card h2 .ib { width: 22px; height: 22px; border-radius: 6px; }
+html[data-theme="pro"] .card h2 .ib img { width: 14px; height: 14px; }
+
+html[data-theme="pro"] .btn { border-radius: 8px; padding: 8px 13px; background: var(--p-surface-2); border-color: var(--p-line-2); transform: none; }
+html[data-theme="pro"] .btn:hover { background: var(--p-raise); transform: none; }
+html[data-theme="pro"] .btn.primary { background: var(--violet); border-color: transparent; box-shadow: none; }
+html[data-theme="pro"] .btn.primary:hover { background: #9545f0; box-shadow: none; }
+html[data-theme="pro"] .btn .ib { width: 20px; height: 20px; border-radius: 5px; }
+html[data-theme="pro"] .btn .ib img { width: 13px; height: 13px; }
+html[data-theme="pro"] .chip { border-radius: 7px; }
+html[data-theme="pro"] .tag { border-radius: 5px; }
+html[data-theme="pro"] .input, html[data-theme="pro"] .select { border-radius: 8px; background: var(--p-bg); }
+html[data-theme="pro"] .switch input:checked + span { background: var(--violet); }
+html[data-theme="pro"] .dot.live { animation: none; box-shadow: 0 0 0 3px rgba(74, 222, 128, .18); }
+html[data-theme="pro"] .head { border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+
+/* tableau de bord (V.tableau) : bandeau à plat, sans logo flottant */
+html[data-theme="pro"] .fs-content .hero { background: var(--p-surface); border: 1px solid var(--p-line); border-radius: var(--p-r); box-shadow: none; padding: 22px 24px; }
+html[data-theme="pro"] .hero::after, html[data-theme="pro"] .hero .logo-float { display: none; }
+html[data-theme="pro"] .hero h1 { font-size: 26px; }
+html[data-theme="pro"] .kpi .value { font-size: 34px; }
+html[data-theme="pro"] .mod-card:hover { transform: none; border-color: var(--p-line-2); }
+
+/* ---------------------------------------------------------------------- accueil Pro -- */
+.pro-head { display: flex; align-items: flex-end; gap: 24px; padding-bottom: 6px; }
+.pro-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 400 10px var(--f-label); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.pro-head h1 { margin-top: 8px; font: 600 34px/1.05 var(--f-pixel); letter-spacing: .2px; }
+.pro-head p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.pro-head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.pro-addr { padding: 8px 11px; border-radius: 8px; font-size: 12.5px; color: var(--muted); background: var(--p-surface); border: 1px solid var(--p-line); }
+.pro-main { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.pro-main > .card:first-child { display: flex; flex-direction: column; }
+.pro-main .chart-wrap { flex: 1; height: auto; min-height: 240px; }
+/* le canevas ne doit pas donner sa hauteur au bloc : sinon il grandit à chaque dessin (écrans à mise à l'échelle) */
+.pro-main .chart-wrap canvas { position: absolute; inset: 0; }
+.pro-list { display: flex; flex-direction: column; }
+.pro-row { display: flex; align-items: center; gap: 11px; padding: 9px 4px; border-bottom: 1px solid var(--p-line); }
+.pro-row:last-child { border-bottom: 0; }
+.pro-row:hover { background: rgba(255, 255, 255, .025); }
+.pro-row .pro-txt { min-width: 0; flex: 1; }
+.pro-row b { display: block; font-size: 13.5px; }
+.pro-row small { display: block; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pro-row em { font: 600 12px var(--f-mono); font-style: normal; color: var(--green); }
+.pro-row em.mid { color: var(--amber); }
+.pro-row em.bad { color: var(--red); }
+.pro-log { height: 186px; overflow: hidden; padding: 10px 12px; border-radius: 8px; background: #07040d; border: 1px solid var(--p-line); font: 11.5px/1.65 var(--f-mono); }
+.pro-log .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pro-log .t { color: var(--dim); }
+.pro-log .INFO { color: #9fb4ff; }
+.pro-log .WARN { color: var(--amber); }
+.pro-log .ERROR { color: var(--red); }
+.pro-log .src { color: var(--magenta); }
+.pro-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pro-duo div { padding: 10px 12px; border-radius: 8px; background: var(--p-bg); border: 1px solid var(--p-line); }
+.pro-duo b { display: block; font: 600 22px/1 var(--f-pixel); color: #a5f3fc; }
+.pro-duo small { color: var(--dim); font-size: 11.5px; }
+.pro-mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 18px; }
+.pro-mod { display: flex; align-items: center; gap: 11px; padding: 10px 6px; border-radius: 8px; }
+.pro-mod:hover { background: rgba(255, 255, 255, .03); }
+.pro-mod .pro-txt { min-width: 0; flex: 1; }
+.pro-mod b { display: block; font-size: 13.5px; }
+.pro-mod small { display: block; color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pro-mod.soon b { color: var(--muted); }
+
+/* ---------------------------------------------------------------------- page Modules Pro -- */
+.pro-modgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pro-modcard { display: flex; flex-direction: column; gap: 12px; padding: 20px; transition: border-color .2s; }
+.pro-modcard:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent) !important; }
+.pro-modcard-head { display: flex; align-items: center; gap: 12px; }
+.pro-modcard-head h3 { font: 600 19px/1.1 var(--f-pixel); margin-bottom: 5px; }
+.pro-lock { width: 22px; height: 22px; margin-left: auto; align-self: flex-start; opacity: .8; }
+.pro-modcard p { color: var(--muted); font-size: 13.5px; }
+.pro-modcard ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.pro-modcard li { display: grid; grid-template-columns: 6px 1fr; column-gap: 10px; font-size: 12.5px; }
+.pro-modcard li::before { content: ""; width: 6px; height: 6px; margin-top: 6px; border-radius: 2px; background: var(--c); grid-row: span 2; }
+.pro-modcard li b { font-weight: 700; }
+.pro-modcard li span { color: var(--dim); }
+.pro-modcard-go { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--p-line); font-size: 13px; font-weight: 700; color: var(--c); }
+.pro-modcard.soon .pro-modcard-go { color: var(--dim); }
+.pro-modcard.soon li::before { background: var(--dim); }
+
+/* -------------------------------------------------------------------------- joueur -- */
+html[data-theme="pro"] .pp-left { background: var(--p-surface); border-color: var(--p-line); backdrop-filter: none; box-shadow: none; border-radius: var(--p-r); }
+html[data-theme="pro"] .pp-ring { border-color: rgba(221, 108, 242, .25); box-shadow: none; animation: none; }
+html[data-theme="pro"] .pp-glow { display: none; }
+html[data-theme="pro"] .pp-id h1 { font-size: 26px; }
+html[data-theme="pro"] .pp-act { border-radius: 8px; }
+html[data-theme="pro"] .nx-modal { background: var(--p-surface-2); border-color: var(--p-line-2); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9); border-radius: 14px; }
+html[data-theme="pro"] .gm-item.on { box-shadow: none; }
+
+/* ------------------------------------------------------------------------- console -- */
+html[data-theme="pro"] .console { border-radius: 8px; box-shadow: none; }
+
+/* ------------------------------------------------------------------- Nyx Assistant -- */
+html[data-theme="pro"] .na-panel { border-radius: 16px; background: var(--p-surface); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .95), 0 0 0 1px var(--p-line-2); backdrop-filter: none; }
+html[data-theme="pro"] .na-panel::before { display: none; }
+html[data-theme="pro"] .na-title strong { background: none; color: var(--text); }
+html[data-theme="pro"] .na-bubble { background: var(--p-surface-2); border-color: var(--p-line-2); }
+html[data-theme="pro"] .na-me .na-bubble { background: var(--violet); box-shadow: none; }
+
+/* ------------------------------------------------------------------------- écrans -- */
+@media (max-width: 1280px) {
+  .pro-mods, .pro-modgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .pro-head { flex-direction: column; align-items: flex-start; }
+  .pro-head-actions { margin-left: 0; flex-wrap: wrap; }
+  .pro-main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  html[data-theme="pro"] .fs-page { padding: 0 16px 40px; }
+  html[data-theme="pro"] .fs-page .fs-nav { margin: 0 -16px; padding: 0 16px; }
+  .pro-mods, .pro-modgrid { grid-template-columns: minmax(0, 1fr); } /* 1fr seul ne descend pas sous le contenu */
+}
+
+/* ==========================================================================
+   Icônes sans case colorée, dans les deux thèmes et sur tout le panneau.
+   Les objets du jeu restent seuls, un peu agrandis.
+   ========================================================================== */
+.ib, html[data-theme="pro"] .ib { background: none !important; border: 0 !important; box-shadow: none !important; }
+.ib img, .ib .mci { width: 88% !important; height: 88% !important; }
+.na-chip i { background: none !important; box-shadow: none !important; }
+.na-chip i img { width: 18px; height: 18px; }
